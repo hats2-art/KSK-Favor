@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КСК Фавор</title>
+<meta name="claude:search" content="Двомовний сайт-візитка кінного клубу у теплих зелено-кремових тонах з рукописними заголовками. Розділи: про нас, цінності, галерея фото, послуги з цінами та контакти з картою. Перемикач мов UA/EN; галерея підтягує фото з папки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6efe1,#1b1f15);--card:light-dark(#fffaf0,#252b1d);--ink:light-dark(#2e2418,#efe6d4);--soft:light-dark(#6a5a47,#c4b8a2);--green:light-dark(#3e5a2a,#7d9e5c);--deep:#2f4520;--brown:light-dark(#6b3f1f,#d39a62);--amber:#c8862e;--line:light-dark(#e4d8c2,#3a4230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{background:var(--bg)}
+.scene,#bgimg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
+#bgimg{z-index:-1;opacity:0;transition:opacity .8s}#bgimg.on{opacity:1}
+.glass{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(3px)}
+body{margin:0;color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caveat,cursive;line-height:1.05;margin:0;color:var(--brown)}
+h2{font-size:clamp(40px,6vw,56px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn:hover{background:var(--deep)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+section{padding:72px 0}
+.tag{font-family:Caveat,cursive;font-size:24px;color:var(--amber);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:46px;height:46px;flex:none}
+.logo b{font-family:Caveat,cursive;font-size:30px;color:var(--brown);line-height:1}
+.logo small{display:block;font-size:12px;color:var(--soft)}
+.menu{display:flex;gap:4px;margin-left:auto}
+.menu a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.menu a:hover{background:var(--line)}
+.lang{display:flex;border:2px solid var(--green);border-radius:999px;overflow:hidden;flex:none}
+.lang button{min-width:44px;min-height:40px;border:0;background:none;color:var(--green);font:inherit;font-weight:800;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--green);color:#fff}
+@media(max-width:860px){.menu{display:none}.lang{margin-left:auto}}
+</style>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top" aria-label="КСК Фавор">
+   <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#3e5a2a"/><circle cx="24" cy="24" r="19" fill="none" stroke="#c8862e" stroke-width="1.5"/><path d="M17 37V27c0-7 4-13 10-15l2-4 2 4c4 3 6 8 5 12l-3 2-4-3-3 4v10z" fill="#f6efe1"/><circle cx="29" cy="19" r="1.3" fill="#3e5a2a"/></svg>
+   <span><b>КСК Фавор</b><small data-i="sub">Рівненського ПДМ</small></span>
+  </a>
+  <nav class="menu">
+   <a href="#about" data-i="m1">Про нас</a><a href="#values" data-i="m2">Цінності</a><a href="#gallery" data-i="m3">Галерея</a><a href="#services" data-i="m4">Послуги</a><a href="#contacts" data-i="m5">Контакти</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+   <button id="ua" aria-pressed="true">UA</button><button id="en" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</header>
+
+<style>
+.hero{position:relative;padding:40px 0;min-height:min(78vh,640px);display:grid;align-items:center;background:linear-gradient(90deg,#0004,#0000 70%)}
+.hero .wrap{position:relative;width:100%}
+.hero-box{max-width:520px;background:color-mix(in srgb,#fffaf0 88%,transparent);color:#2e2418;padding:32px;border-radius:24px;box-shadow:0 20px 50px #0003}
+.hero h1{font-size:clamp(44px,7vw,68px);color:#6b3f1f}
+.hero p{font-size:17px;margin:14px 0 22px}
+</style>
+<section class="hero" id="top">
+ <svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c983"/><stop offset=".6" stop-color="#eea45a"/><stop offset="1" stop-color="#d98a42"/></linearGradient>
+   <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8"/><stop offset=".4" stop-color="#ffe2a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+   <symbol id="horse" viewBox="0 0 200 160"><path d="M45 70C60 58 100 60 125 58C132 45 140 30 150 22L156 14 160 20C168 22 178 30 186 44C188 50 184 54 178 52C170 48 162 46 156 50C150 60 146 70 142 80C140 92 136 100 132 104L134 150 127 150 124 110 118 108 117 150 110 150 108 106C90 108 75 106 66 104L62 150 55 150 54 110 50 108 46 150 39 150 40 100C36 90 38 80 45 70ZM45 72C30 80 26 100 30 124C34 106 38 92 46 84Z"/></symbol>
+  </defs>
+  <rect width="1200" height="640" fill="url(#sky)"/>
+  <circle cx="860" cy="330" r="260" fill="url(#sun)"/>
+  <circle cx="860" cy="330" r="58" fill="#fff3d0"/>
+  <path d="M0 400Q200 340 420 380T820 360T1200 380V640H0Z" fill="#a8743f" opacity=".55"/>
+  <path d="M0 450Q260 400 520 440T1000 420T1200 440V640H0Z" fill="#7a6a32"/>
+  <g fill="#4a5524"><circle cx="90" cy="420" r="50"/><circle cx="140" cy="400" r="62"/><circle cx="200" cy="425" r="44"/><circle cx="1080" cy="410" r="56"/><circle cx="1140" cy="395" r="70"/></g>
+  <path d="M0 500Q300 470 600 500T1200 490V640H0Z" fill="#3e5a2a"/>
+  <use href="#horse" x="720" y="330" width="250" height="200" fill="#2a2416"/>
+  <use href="#horse" x="980" y="390" width="150" height="120" fill="#2a2416" opacity=".85" transform="translate(2110 0) scale(-1 1)"/>
+  <path d="M0 560Q300 540 600 565T1200 555V640H0Z" fill="#2f4520"/>
+ </svg>
+ <img id="bgimg" alt="">
+ <div class="wrap">
+  <div class="hero-box">
+   <div class="tag" data-i="h0">Крок до мети</div>
+   <h1 data-i="h1">Кінь — друг, який розуміє без слів</h1>
+   <p data-i="h2">Приймає тебе таким, яким ти є. Допомагає повірити в себе. Робить крок разом із тобою.</p>
+   <a class="btn" href="#services" data-i="h3">Записатися →</a>
+  </div>
+ </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.about .pic{aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#cfd9b0,#7d9e5c);position:relative}
+.about .pic svg{position:absolute;inset:auto 0 0 0;width:100%}
+.about p{color:var(--soft);font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.facts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+</style>
+<section id="about" class="glass">
+ <div class="wrap about">
+  <div class="pic" aria-hidden="true">
+   <svg viewBox="0 0 400 300"><path d="M0 220Q120 190 240 215T400 205V300H0Z" fill="#3e5a2a"/><use href="#horse" x="90" y="80" width="230" height="185" fill="#6b3f1f"/></svg>
+  </div>
+  <div>
+   <div class="tag" data-i="a0">Разом до кращого майбутнього</div>
+   <h2 data-i="a1">Про нас</h2>
+   <p data-i="a2">КСК «Фавор» Рівненського ПДМ — це більше, ніж кінний клуб. Це місце, де людина і кінь знаходять спільну мову, а кожен гість — підтримку, спокій і віру в себе.</p>
+   <p data-i="a3">Ми навчаємо верхової їзди дітей і дорослих, проводимо іпотерапію для людей з особливими потребами, працюємо з ветеранами та їхніми родинами. Наші коні — спокійні, доглянуті й привчені до новачків, а інструктори знайдуть підхід навіть до тих, хто вперше підходить до коня.</p>
+   <p data-i="a4">Тут не поспішають. Тут вчаться довіряти — коню, тренеру і собі.</p>
+   <div class="facts"><span data-i="f1">Діти від 5 років</span><span data-i="f2">Дорослі</span><span data-i="f3">Ветерани</span><span data-i="f4">Інклюзивні заняття</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.values{background:color-mix(in srgb,var(--deep) 86%,transparent);backdrop-filter:blur(3px);color:#f6efe1}
+.values h2{color:#f3c983}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:32px}
+.v{background:#ffffff10;border:1px solid #ffffff22;border-radius:22px;padding:26px}
+.v svg{width:48px;height:48px;color:#f3c983}
+.v h3{font-size:32px;color:#fff;margin:12px 0 6px}
+.v p{margin:0;color:#dcd3bf}
+</style>
+<section class="values" id="values">
+ <div class="wrap">
+  <div class="tag" data-i="v0">Те, на чому ми стоїмо</div>
+  <h2 data-i="v1">Наші цінності</h2>
+  <div class="vgrid">
+   <div class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><h3 data-i="v2">Довіра</h3><p data-i="v3">Між людиною і конем, між учнем і тренером. З неї починається кожне заняття.</p></div>
+   <div class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14zM5 19l7-7"/></svg><h3 data-i="v4">Підтримка</h3><p data-i="v5">Дітям, ветеранам і всім, кому потрібна опора. Без осуду, з повагою до кожного темпу.</p></div>
+   <div class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><h3 data-i="v6">Розвиток</h3><p data-i="v7">Гармонія тіла й думок, нові вміння та впевненість, яка залишається з тобою і поза манежем.</p></div>
+   <div class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M11 19c0-3 2.5-5 5-5s5 2 5 5"/></svg><h3 data-i="v8">Дружня атмосфера</h3><p data-i="v9">Тут тебе зустрінуть як свого — і люди, і коні.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ghead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--green);background:var(--card);color:var(--green);font-size:20px;cursor:pointer}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 0 12px;scrollbar-width:thin}
+.ph{flex:0 0 clamp(220px,30vw,320px);aspect-ratio:3/4;border-radius:22px;overflow:hidden;scroll-snap-align:start;position:relative;border:0;padding:0;cursor:zoom-in;background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:100%;height:100%;display:block}
+.note{font-size:14px;color:var(--soft)}
+.lb{position:fixed;inset:0;z-index:50;background:#000d;display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:85vh;border-radius:12px}
+.lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;font-size:22px;cursor:pointer}
+</style>
+<section id="gallery" class="glass">
+ <div class="wrap">
+  <div class="ghead">
+   <div><div class="tag" data-i="g0">Краса, емоції, ви і кінь</div><h2 data-i="g1">Галерея</h2></div>
+   <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0"></div>
+  <p class="note" id="gnote" data-i="g2">Тут поки що ілюстрації-заглушки. Фото з папки <b>photos</b> з'являться тут автоматично.</p>
+ </div>
+ <div class="lb" id="lb" role="dialog" aria-modal="true"><img id="lbimg" alt=""><button id="lbx" aria-label="Close">✕</button></div>
+</section>
+
+<style>
+.services{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(3px);border-block:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:32px}
+.s{background:var(--bg);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+.s h3{font-family:Nunito,sans-serif;font-size:19px;color:var(--ink);font-weight:800}
+.s p{margin:0;color:var(--soft);flex:1}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:8px}
+.price b{font-size:28px;color:var(--green);font-weight:800}
+.price span{color:var(--soft);font-size:14px}
+.test{display:inline-block;margin-top:10px;font-size:14px;color:var(--soft)}
+</style>
+<section class="services" id="services">
+ <div class="wrap">
+  <div class="tag" data-i="s0">Обирай свій крок</div>
+  <h2 data-i="s1">Послуги та ціни</h2>
+  <span class="test" data-i="s2">Ціни тестові — для перевірки сайту.</span>
+  <div class="sgrid" id="sgrid"></div>
+ </div>
+</section>
+
+<style>
+.contacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:stretch}
+.clist{display:grid;gap:14px;margin:26px 0}
+.ci{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;text-decoration:none;min-height:64px}
+.ci svg{width:28px;height:28px;flex:none;color:var(--green)}
+.ci small{display:block;color:var(--soft);font-size:13px}
+.ci b{font-size:17px}
+.map{border-radius:24px;overflow:hidden;min-height:360px;position:relative;background:#dfe6c8}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .btn{position:absolute;left:16px;bottom:16px}
+@media(max-width:820px){.contacts{grid-template-columns:1fr}}
+</style>
+<section id="contacts" class="glass">
+ <div class="wrap contacts">
+  <div>
+   <div class="tag" data-i="c0">Чекаємо на вас</div>
+   <h2 data-i="c1">Контакти</h2>
+   <div class="clist">
+    <a class="ci" href="tel:+380960000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small data-i="c2">Телефон</small><b>+38 (096) 000-00-00</b></span></a>
+    <a class="ci" href="https://www.instagram.com/ksk_favor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><small>Instagram</small><b>@ksk_favor</b></span></a>
+    <a class="ci" href="https://www.google.com/maps/search/?api=1&query=50.6199,26.2516" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small data-i="c3">Адреса</small><b data-i="c4">м. Рівне, вул. Кінна, 1</b></span></a>
+   </div>
+   <p class="note" data-i="c5">Контакти тестові — замініть на справжні.</p>
+  </div>
+  <div class="map" id="map">
+   <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="400" fill="#e6ead2"/><path d="M0 120L600 60M0 300L600 260M180 0L240 400M420 0L380 400" stroke="#fff" stroke-width="14"/><path d="M0 200Q150 170 300 210T600 190" stroke="#9cc0d8" stroke-width="18" fill="none"/><rect x="40" y="20" width="110" height="80" rx="10" fill="#c9d6a6"/><rect x="460" y="290" width="120" height="90" rx="10" fill="#c9d6a6"/><path d="M300 110c-26 0-44 20-44 44 0 34 44 76 44 76s44-42 44-76c0-24-18-44-44-44z" fill="#6b3f1f"/><circle cx="300" cy="154" r="15" fill="#f6efe1"/></svg>
+   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=50.6199,26.2516" target="_blank" rel="noopener" data-i="c6">Відкрити на карті →</a>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#e9e0cc;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+footer b{font-family:Caveat,cursive;font-size:28px;color:#f3c983}
+</style>
+<footer><div class="wrap"><b data-i="ft1">Кінь — це не просто тварина. Це душа, яка поруч.</b><span>© 2026 КСК Фавор</span></div></footer>
+
+<script>
+{
+/* ===== НАЛАШТУВАННЯ ГАЛЕРЕЇ =====
+   Варіант 1 (GitHub Pages): впишіть свій логін і назву репозиторію —
+   сайт сам прочитає всі фото з папки photos.
+   Варіант 2: залиште порожнім — сайт читатиме список з photos/photos.json */
+const CONFIG = { githubUser: '', githubRepo: '', folder: 'photos', branch: 'main' };
+
+const EN = {
+ sub:'Rivne Youth Palace',m1:'About',m2:'Values',m3:'Gallery',m4:'Services',m5:'Contacts',
+ h0:'A step towards the goal',h1:'A horse is a friend who understands without words',h2:'It accepts you as you are. Helps you believe in yourself. Takes the step together with you.',h3:'Book a visit →',
+ a0:'Together towards a better future',a1:'About us',
+ a2:'KSK “Favor” of the Rivne Youth Palace is more than a riding club. It is a place where people and horses find common ground, and every guest finds support, calm and self-belief.',
+ a3:'We teach riding to children and adults, offer hippotherapy for people with special needs, and work with veterans and their families. Our horses are calm, well cared for and used to beginners, and our instructors will find an approach even for those meeting a horse for the first time.',
+ a4:'Nobody rushes here. Here you learn to trust — the horse, the coach and yourself.',
+ f1:'Children from 5',f2:'Adults',f3:'Veterans',f4:'Inclusive lessons',
+ v0:'What we stand for',v1:'Our values',v2:'Trust',v3:'Between rider and horse, student and coach. Every lesson starts with it.',v4:'Support',v5:'For children, veterans and everyone who needs it. No judgement, respect for every pace.',v6:'Growth',v7:'Harmony of body and mind, new skills and a confidence that stays with you outside the arena.',v8:'Friendly atmosphere',v9:'Here you are welcomed as one of us — by people and horses alike.',
+ g0:'Beauty, emotions, you and a horse',g1:'Gallery',g2:'These are placeholder illustrations for now. Photos from the <b>photos</b> folder will appear here automatically.',
+ s0:'Choose your step',s1:'Services & prices',s2:'Prices are for testing only.',
+ c0:'We are waiting for you',c1:'Contacts',c2:'Phone',c3:'Address',c4:'1 Kinna St, Rivne',c5:'Test contacts — replace with real ones.',c6:'Open in maps →',
+ ft1:'A horse is not just an animal. It is a soul beside you.',per:{lesson:'/ 30 min',hour:'/ hour',session:'/ session',from:'from',free:'free'}
+};
+const SERVICES = [
+ {ua:['Верхова їзда для новачків','Знайомство з конем, посадка, перші кроки та рись з інструктором.'],en:['Riding for beginners','Meeting the horse, seat, first walk and trot with an instructor.'],p:'500',u:'lesson'},
+ {ua:['Тренування з інструктором','Індивідуальні заняття для тих, хто вже тримається в сідлі.'],en:['Lessons with an instructor','Private training for riders who already feel at home in the saddle.'],p:'800',u:'hour'},
+ {ua:['Іпотерапія','Заняття для дітей і дорослих з особливими потребами під наглядом фахівця.'],en:['Hippotherapy','Sessions for children and adults with special needs, guided by a specialist.'],p:'600',u:'session'},
+ {ua:['Заняття з психологом','Робота з емоціями, стресом і довірою разом із конем.'],en:['Sessions with a psychologist','Working through emotions, stress and trust together with a horse.'],p:'900',u:'session'},
+ {ua:['Кінна прогулянка','Прогулянка полями та лісом у супроводі інструктора.'],en:['Horseback trail ride','A ride through fields and forest accompanied by an instructor.'],p:'700',u:'hour'},
+ {ua:['Фотосесія з конем','Індивідуальні, дитячі, сімейні та романтичні фотосесії на природі.'],en:['Photo shoot with a horse','Individual, kids, family and couple photo shoots outdoors.'],p:'1500',u:'from'},
+ {ua:['Дитячі кінні змагання','Участь у клубних стартах для юних вершників.'],en:['Kids riding competitions','Taking part in club events for young riders.'],p:'300',u:'session'},
+ {ua:['Волонтерські проекти','Підтримка та реабілітація захисників і їхніх родин.'],en:['Volunteer projects','Support and rehabilitation for defenders and their families.'],p:'0',u:'free'}
+];
+const PER_UA = {lesson:'/ 30 хв',hour:'/ година',session:'/ заняття',from:'від',free:'безкоштовно'};
+
+const nodes = [...document.querySelectorAll('[data-i]')];
+const UA = Object.fromEntries(nodes.map(n => [n.dataset.i, n.innerHTML]));
+let lang = 'ua';
+
+function renderServices(){
+ const per = lang==='ua' ? PER_UA : EN.per;
+ document.getElementById('sgrid').innerHTML = SERVICES.map(s=>{
+  const [t,d] = s[lang];
+  const price = s.u==='free' ? `<b>${per.free}</b>` : s.u==='from' ? `<span>${per.from}</span><b>${s.p} ₴</b>` : `<b>${s.p} ₴</b><span>${per[s.u]}</span>`;
+  return `<div class="s"><h3>${t}</h3><p>${d}</p><div class="price">${price}</div></div>`;
+ }).join('');
+}
+function setLang(l){
+ lang = l;
+ document.documentElement.lang = l==='ua' ? 'uk' : 'en';
+ nodes.forEach(n => { const v = (l==='ua'?UA:EN)[n.dataset.i]; if(v!=null) n.innerHTML = v; });
+ document.getElementById('ua').setAttribute('aria-pressed', l==='ua');
+ document.getElementById('en').setAttribute('aria-pressed', l==='en');
+ renderServices();
+ try{ localStorage.setItem('favor-lang', l); }catch(e){}
+}
+document.getElementById('ua').onclick = () => setLang('ua');
+document.getElementById('en').onclick = () => setLang('en');
+let saved = null; try{ saved = localStorage.getItem('favor-lang'); }catch(e){}
+setLang(saved==='en' ? 'en' : 'ua');
+
+/* ===== Галерея ===== */
+const strip = document.getElementById('strip');
+const IMG = /\.(jpe?g|png|webp|gif)$/i;
+const tones = [['#f3c983','#d98a42'],['#cfd9b0','#7d9e5c'],['#f0b78a','#b8613a'],['#e8d6b0','#a8743f'],['#d9c3e0','#c8862e'],['#bcd3c0','#3e5a2a']];
+function placeholders(){
+ strip.innerHTML = tones.map((t,i)=>`<div class="ph" aria-hidden="true"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t[0]}"/><stop offset="1" stop-color="${t[1]}"/></linearGradient></defs><rect width="300" height="400" fill="url(#t${i})"/><circle cx="${80+i*30}" cy="150" r="40" fill="#fff6d8" opacity=".8"/><path d="M0 300Q150 270 300 300V400H0Z" fill="#2f4520" opacity=".85"/><use href="#horse" x="40" y="170" width="${i%2?200:230}" height="180" fill="#2a2416"/></svg></div>`).join('');
+}
+function setBg(urls){
+ const im=document.getElementById('bgimg');
+ im.onload=()=>im.classList.add('on');
+ im.src=urls[Math.floor(Math.random()*urls.length)];
+}
+function showPhotos(urls){
+ if(!urls.length){ placeholders(); return; }
+ setBg(urls);
+ strip.innerHTML = '';
+ urls.forEach(u=>{
+  const b = document.createElement('button'); b.className='ph'; b.setAttribute('aria-label','Photo');
+  const im = document.createElement('img'); im.src = u; im.loading='lazy'; im.alt='КСК Фавор';
+  b.append(im); b.onclick = () => openLb(u); strip.append(b);
+ });
+ document.getElementById('gnote').hidden = true;
+}
+async function loadPhotos(){
+ try{
+  if(CONFIG.githubUser && CONFIG.githubRepo){
+   const r = await fetch(`https://api.github.com/repos/${CONFIG.githubUser}/${CONFIG.githubRepo}/contents/${CONFIG.folder}?ref=${CONFIG.branch}`);
+   const list = await r.json();
+   return showPhotos(list.filter(f=>f.type==='file' && IMG.test(f.name)).sort((a,b)=>b.name.localeCompare(a.name)).map(f=>`${CONFIG.folder}/${encodeURIComponent(f.name)}`));
+  }
+  const r = await fetch(`${CONFIG.folder}/photos.json`, {cache:'no-store'});
+  const list = await r.json();
+  showPhotos(list.filter(n=>IMG.test(n)).map(n=>`${CONFIG.folder}/${encodeURIComponent(n)}`));
+ }catch(e){ placeholders(); }
+}
+placeholders(); loadPhotos();
+
+const step = d => strip.scrollBy({left: d*strip.clientWidth*0.8, behavior:'smooth'});
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+strip.addEventListener('keydown', e => { if(e.key==='ArrowRight') step(1); if(e.key==='ArrowLeft') step(-1); });
+const lb = document.getElementById('lb');
+function openLb(u){ document.getElementById('lbimg').src = u; lb.classList.add('on'); }
+document.getElementById('lbx').onclick = () => lb.classList.remove('on');
+lb.onclick = e => { if(e.target===lb) lb.classList.remove('on'); };
+document.addEventListener('keydown', e => { if(e.key==='Escape') lb.classList.remove('on'); });
+
+/* ===== Карта: на справжньому сайті вбудовується Google Maps ===== */
+if(window.top === window.self){
+ const f = document.createElement('iframe');
+ f.src = 'https://maps.google.com/maps?q=50.6199,26.2516&z=14&output=embed';
+ f.loading = 'lazy'; f.title = 'Map';
+ document.getElementById('map').prepend(f);
+}
+}
+</script>
+</body>
+</html>
