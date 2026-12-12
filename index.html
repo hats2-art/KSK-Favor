@@ -45,7 +45,14 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .lang{display:flex;border:2px solid var(--green);border-radius:999px;overflow:hidden;flex:none}
 .lang button{min-width:44px;min-height:40px;border:0;background:none;color:var(--green);font:inherit;font-weight:800;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--green);color:#fff}
-@media(max-width:860px){.menu{display:none}.lang{margin-left:auto}}
+.burger{display:none;width:48px;height:48px;border:0;border-radius:14px;background:var(--green);color:#fff;cursor:pointer;margin-left:auto;align-items:center;justify-content:center;flex:none}
+.burger svg{width:26px;height:26px}
+.burger .x,.burger[aria-expanded=true] .bars{display:none}.burger[aria-expanded=true] .x{display:block}
+.drawer{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 24px 40px #0003;padding:8px 20px 20px}
+.drawer.on{display:block}
+.drawer a{display:block;padding:14px 4px;font-size:19px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.drawer .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;font-weight:700}
+@media(max-width:860px){.menu,.nav>.lang{display:none}.burger{display:inline-flex}}
 </style>
 <header>
  <div class="wrap nav">
@@ -57,9 +64,14 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
    <a href="#about" data-i="m1">Про нас</a><a href="#values" data-i="m2">Цінності</a><a href="#gallery" data-i="m3">Галерея</a><a href="#services" data-i="m4">Послуги</a><a href="#contacts" data-i="m5">Контакти</a>
   </nav>
   <div class="lang" role="group" aria-label="Language">
-   <button id="ua" aria-pressed="true">UA</button><button id="en" aria-pressed="false">EN</button>
+   <button data-l="ua" aria-pressed="true">UA</button><button data-l="en" aria-pressed="false">EN</button>
   </div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  </div>
+ <nav class="drawer" id="drawer">
+  <a href="#about" data-i="d1">Про нас</a><a href="#values" data-i="d2">Наші цінності</a><a href="#gallery" data-i="d3">Галерея</a><a href="#services" data-i="d4">Ціни</a><a href="#contacts" data-i="d5">Контакти</a>
+  <div class="row"><span data-i="d6">Мова</span><div class="lang" role="group" aria-label="Language"><button data-l="ua" aria-pressed="true">UA</button><button data-l="en" aria-pressed="false">EN</button></div></div>
+ </nav>
 </header>
 
 <style>
@@ -239,7 +251,7 @@ footer b{font-family:Caveat,cursive;font-size:28px;color:#f3c983}
 const CONFIG = { githubUser: 'hats2-art', githubRepo: 'KSK-Favor', folder: 'photos', branch: 'main' };
 
 const EN = {
- sub:'Rivne Youth Palace',m1:'About',m2:'Values',m3:'Gallery',m4:'Services',m5:'Contacts',
+ sub:'Rivne Youth Palace',d1:'About us',d2:'Our values',d3:'Gallery',d4:'Prices',d5:'Contacts',d6:'Language',m1:'About',m2:'Values',m3:'Gallery',m4:'Services',m5:'Contacts',
  h0:'A step towards the goal',h1:'A horse is a friend who understands without words',h2:'It accepts you as you are. Helps you believe in yourself. Takes the step together with you.',h3:'Book a visit →',
  a0:'Together towards a better future',a1:'About us',
  a2:'KSK “Favor” of the Rivne Youth Palace is more than a riding club. It is a place where people and horses find common ground, and every guest finds support, calm and self-belief.',
@@ -280,13 +292,15 @@ function setLang(l){
  lang = l;
  document.documentElement.lang = l==='ua' ? 'uk' : 'en';
  nodes.forEach(n => { const v = (l==='ua'?UA:EN)[n.dataset.i]; if(v!=null) n.innerHTML = v; });
- document.getElementById('ua').setAttribute('aria-pressed', l==='ua');
- document.getElementById('en').setAttribute('aria-pressed', l==='en');
+ document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l===l));
  renderServices();
  try{ localStorage.setItem('favor-lang', l); }catch(e){}
 }
-document.getElementById('ua').onclick = () => setLang('ua');
-document.getElementById('en').onclick = () => setLang('en');
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => setLang(b.dataset.l));
+const burger = document.getElementById('burger'), drawer = document.getElementById('drawer');
+const menu = open => { drawer.classList.toggle('on', open); burger.setAttribute('aria-expanded', open); };
+burger.onclick = () => menu(!drawer.classList.contains('on'));
+drawer.querySelectorAll('a').forEach(a => a.onclick = () => menu(false));
 let saved = null; try{ saved = localStorage.getItem('favor-lang'); }catch(e){}
 setLang(saved==='en' ? 'en' : 'ua');
 
@@ -335,7 +349,7 @@ const lb = document.getElementById('lb');
 function openLb(u){ document.getElementById('lbimg').src = u; lb.classList.add('on'); }
 document.getElementById('lbx').onclick = () => lb.classList.remove('on');
 lb.onclick = e => { if(e.target===lb) lb.classList.remove('on'); };
-document.addEventListener('keydown', e => { if(e.key==='Escape') lb.classList.remove('on'); });
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ lb.classList.remove('on'); menu(false); } });
 
 /* ===== Карта: на справжньому сайті вбудовується Google Maps ===== */
 if(window.top === window.self){
