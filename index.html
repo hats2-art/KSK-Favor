@@ -96,10 +96,10 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
 .hero{min-height:min(78vh,640px);display:grid;align-items:center;padding:40px 0 110px;margin-top:-76px;padding-top:116px}
 .hero>.ph{position:absolute;inset:0;z-index:-1}
 .hero>.ph img{object-position:70% 30%}
-.hero>.ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fcf8ef 0,color-mix(in srgb,#fcf8ef 85%,transparent) 28%,color-mix(in srgb,#fcf8ef 20%,transparent) 50%,transparent 62%)}
+.hero>.ph::after{content:'';position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 60px,#000 150px);mask-image:linear-gradient(180deg,transparent 0,transparent 60px,#000 150px);background:linear-gradient(90deg,#fcf8ef 0,color-mix(in srgb,#fcf8ef 85%,transparent) 28%,color-mix(in srgb,#fcf8ef 20%,transparent) 50%,transparent 62%)}
 .hero .wrap{width:100%}
 .htext{max-width:520px}
-.hero h1{font-size:clamp(52px,7.4vw,92px);line-height:.95;transform:rotate(-6deg);transform-origin:0 0;max-width:9.5ch;margin-top:34px}
+.hero h1{font-size:clamp(52px,7.4vw,92px);line-height:.72;transform:rotate(-6deg);transform-origin:0 0;white-space:nowrap;margin-top:34px}
 .hero h1::after{content:' ♡';font-size:.55em;vertical-align:.15em}
 .swoosh{display:block;width:min(340px,72%);height:22px;margin:0 0 0 2%;transform:rotate(-6deg);color:var(--brown)}
 .hero p{font-size:18px;line-height:1.55;margin:26px 0 0;max-width:32ch;font-weight:600;color:#3a2e22}
@@ -112,12 +112,11 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
  <div class="ph"><img id="heroimg" src="https://images.unsplash.com/photo-1595080435211-c0fe98e5c7eb?auto=format&fit=crop&w=1800&q=75" alt="" onerror="this.remove()"></div>
  <div class="wrap">
   <div class="htext">
-   <h1 data-i="h1">Кінь — друг, який розуміє без слів.</h1>
+   <h1 data-i="h1">Кінь — друг,<br>який розуміє<br>без слів</h1>
    <svg class="swoosh" viewBox="0 0 340 22" fill="none" aria-hidden="true"><path d="M4 16C80 6 190 4 336 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M40 19C120 12 220 11 300 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>
    <p data-i="h2">Приймає тебе таким, яким ти є.<br>Допомагає повірити в себе.<br>Робить крок разом із тобою.</p>
   </div>
  </div>
- <div class="badge"><span data-i="h0">Крок<br>до мети</span><svg aria-hidden="true"><use href="#horsehead"/></svg></div>
  <svg class="tear" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><use href="#tearp"/></svg>
 </section>
 
@@ -361,7 +360,7 @@ const U = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=$
 const EN = {
  sub:'Rivne Youth Palace',sub2:'Rivne Youth Palace',m0:'Home',m1:'About',m2:'Values',m3:'Gallery',m4:'Services',m5:'Contacts',cta:'Book now',
  d1:'About us',d2:'Our values',d3:'Gallery',d4:'Prices',d5:'Contacts',d6:'Language',
- h0:'A step<br>to the goal',h1:'A horse is a friend who understands without words.',h2:'It accepts you as you are.<br>Helps you believe in yourself.<br>Takes the step together with you.',
+ h0:'A step<br>to the goal',h1:'A horse is a friend<br>who understands<br>without words',h2:'It accepts you as you are.<br>Helps you believe in yourself.<br>Takes the step together with you.',
  a0:'Together<br>towards a better<br>future',a1:'About us',
  a2:'KSK “Favor” of the Rivne Youth Palace is more than a riding club. It is a space of trust, support and growth, where everyone — young or grown-up — can find their horse, their path and their goal.',
  a3:'We combine sport, therapy, education and social projects to help people discover strength, confidence and the joy of life.',a4:'Learn more',
