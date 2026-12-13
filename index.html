@@ -92,7 +92,8 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
 <style>
 .hero{min-height:min(86vh,704px);display:grid;align-items:center;padding:40px 0 110px;margin-top:-76px;padding-top:116px}
 .hero>.ph{position:absolute;inset:0;z-index:-1}
-.hero>.ph img{object-position:70% 30%}
+.hero>.ph img.hbg{position:absolute;left:-40px;top:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(28px)}
+.hero>.ph img.hmain{position:absolute;top:0;right:0;width:70%;height:100%;object-position:45% 35%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
 .hero>.ph::after{content:'';position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 60px,#000 150px);mask-image:linear-gradient(180deg,transparent 0,transparent 60px,#000 150px);background:linear-gradient(90deg,#fcf8ef 0,color-mix(in srgb,#fcf8ef 85%,transparent) 28%,color-mix(in srgb,#fcf8ef 20%,transparent) 50%,transparent 62%)}
 .hero .wrap{width:100%}
 .htext{max-width:520px}
@@ -103,10 +104,10 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
 .badge{position:absolute;left:clamp(20px,36%,520px);bottom:120px;display:flex;align-items:center;gap:10px;background:var(--green);color:#fff;font:700 clamp(30px,3.4vw,42px)/.95 Caveat,cursive;padding:14px 26px;clip-path:polygon(2% 12%,30% 4%,62% 9%,98% 0,96% 40%,100% 88%,60% 96%,28% 90%,0 100%,4% 55%);transform:rotate(-8deg)}
 .badge svg{width:46px;height:46px;flex:none}
 .hero .tear{bottom:-1px}
-@media(max-width:760px){.hero>.ph::after{background:linear-gradient(180deg,color-mix(in srgb,#fcf8ef 92%,transparent) 0,color-mix(in srgb,#fcf8ef 70%,transparent) 60%,color-mix(in srgb,#fcf8ef 25%,transparent))}.badge{position:relative;left:auto;bottom:auto;display:inline-flex;margin-top:28px}.hero{padding-bottom:70px}}
+@media(max-width:760px){.hero>.ph img.hmain{width:100%;-webkit-mask-image:none;mask-image:none;object-position:60% 35%}.hero>.ph::after{background:linear-gradient(180deg,color-mix(in srgb,#fcf8ef 92%,transparent) 0,color-mix(in srgb,#fcf8ef 70%,transparent) 60%,color-mix(in srgb,#fcf8ef 25%,transparent))}.badge{position:relative;left:auto;bottom:auto;display:inline-flex;margin-top:28px}.hero{padding-bottom:70px}}
 </style>
 <section class="hero" id="top">
- <div class="ph"><img id="heroimg" src="https://images.unsplash.com/photo-1595080435211-c0fe98e5c7eb?auto=format&fit=crop&w=1800&q=75" alt="" onerror="this.remove()"></div>
+ <div class="ph"><img class="hbg" id="herobg" src="https://images.unsplash.com/photo-1613387937499-3aa38e2c36c4?auto=format&fit=crop&w=1800&q=75" alt="" onerror="this.remove()"><img class="hmain" id="heroimg" src="https://images.unsplash.com/photo-1613387937499-3aa38e2c36c4?auto=format&fit=crop&w=1800&q=75" alt="" onerror="this.remove()"></div>
  <div class="wrap">
   <div class="htext">
    <h1 data-i="h1">Кінь — друг,<br>який розуміє<br>без слів</h1>
@@ -121,7 +122,7 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
 .dirs{padding:8px 0 34px}
 .dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .d{display:flex;gap:12px;align-items:center;text-decoration:none}
-.d i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 4px 10px #0002}
+.d i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;overflow:hidden;color:#fff;flex:none;box-shadow:0 4px 10px #0002}
 .d i svg{width:30px;height:30px}
 .d b{display:block;font-size:15px;line-height:1.2;color:var(--brown)}
 .d small{display:block;font-size:13px;line-height:1.3;color:var(--soft)}
@@ -371,7 +372,7 @@ const EN = {
  per:{lesson:'/ 30 min',hour:'/ hour',session:'/ session',from:'from',free:'free'}
 };
 const ICON = {
- horse:'<svg style="width:40px;height:40px" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M29 11l3-8 3 8M34 10l4-6 1 8M30 12c-5 4-10 11-15 19-3 5-5 9-4 12 1 3 5 4 8 2 3-2 5-3 8-3M27 42c3 0 6-3 6-8M29 43c1 6 0 12-3 19M38 10c9 0 14 6 15 14 1 6 4 9 8 10M39 16c7 2 10 8 10 15 0 7 4 11 8 13M41 24c4 4 5 10 4 17-1 7 2 12 6 15M41 33c1 7 0 15-3 22-1 4 0 7 2 8"/><path d="M22 25c2-2 5-2 6 0-2 1-4 1-6 0z" fill="currentColor" stroke-width="1"/><circle cx="14.5" cy="39" r="1.1" fill="currentColor" stroke="none"/></svg>',
+ horse:'<svg style="width:40px;height:40px;margin:10px 0 0 4px" viewBox="0 0 64 64"><path fill="currentColor" d="M35 12.5 35.6 2.5 39 10.6 42 3 42.6 12C44 15 46 18.4 48 21.6 53 29 57.6 38 60 47 61.4 52.4 62 58 62 64H38.6C39.4 58 39.2 51.4 37.8 45.4 37.4 44 36.8 43.2 36.6 43.2 36.8 46.6 35.4 50 32.4 51.6 29.4 53.2 25.6 52.8 22.6 52 21 53.8 18.6 54.6 16.2 54.2 13.8 54.8 11 54.2 9.2 52.6 7.2 50.8 6.6 48 7.6 45.4 8.4 43.2 9.8 41.2 11.4 39.2 15.6 33.6 20 27.6 24.6 21.6 27.6 17.8 31.2 14.6 35 12.5Z"/><path fill="currentColor" d="M42 9.6C47.4 9.2 52.4 12 55 16.6 56.8 19.8 57.4 23.6 59.6 26.4 61 28.2 62.6 29.2 64 29.6 60.6 31 57.2 29.8 55 27.4 55.6 32.4 58.4 36.6 62.4 39.6 57.4 40.2 53.4 37.2 51.4 32.8 51.6 38.4 54.2 43.4 58.4 46.8 53 46.6 49.4 42 48 36.8Z"/><g fill="none" stroke="#3a4f24" stroke-linecap="round" stroke-linejoin="round"><path d="M24.4 22.6C25.8 21.2 28 21 29.4 22 28 23.4 26 23.7 24.4 22.6Z" fill="#3a4f24" stroke-width=".8"/><path d="M9.4 46.8C10.2 45.6 11.8 45.4 12.6 46.4" stroke-width="1.3"/><path d="M9.6 51C11.8 51.8 14.4 51.6 16.2 50.4" stroke-width="1"/><path d="M22.6 52C26.6 49.2 29 44.6 28.4 39.6 28 36 25.8 33.4 22.6 33" stroke-width="1.3"/><path d="M33.6 15.4C31.4 18 29.8 20.4 28.6 22.2" stroke-width=".9" opacity=".55"/><path d="M41.6 30C43.6 38 44.2 46 43.2 55" stroke-width="1" opacity=".45"/></g></svg>',
  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
  people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M11 19c0-3 2.5-5 5-5s5 2 5 5"/></svg>',
  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
@@ -407,7 +408,7 @@ const SERVICES = [
  {ua:['Волонтерські проєкти','Підтримка та реабілітація захисників і їхніх родин.'],en:['Volunteer projects','Support and rehabilitation for defenders and their families.'],p:'0',u:'free'}
 ];
 const PER_UA = {lesson:'/ 30 хв',hour:'/ година',session:'/ заняття',from:'від',free:'безкоштовно'};
-const STOCK = ['photo-1595080435211-c0fe98e5c7eb','photo-1589801167097-5adbc85f0a46','photo-1657446901148-024e2a3dbac1','photo-1595329200666-da90f7859de2','photo-1595280544618-d5136675b6ae','photo-1582903654782-6ee8f243ec7e','photo-1500860493377-0d3a3e600356','photo-1706544801364-efc8f3c97f88'].map(id=>U(id,900));
+const STOCK = ['photo-1595080435211-c0fe98e5c7eb','photo-1589801167097-5adbc85f0a46','photo-1657446901148-024e2a3dbac1','photo-1595329200666-da90f7859de2','photo-1595280544618-d5136675b6ae','photo-1582903654782-6ee8f243ec7e','photo-1500860493377-0d3a3e600356','photo-1706544801364-efc8f3c97f88','photo-1613387937499-3aa38e2c36c4'].map(id=>U(id,900));
 
 const nodes = [...document.querySelectorAll('[data-i]')];
 const UA = Object.fromEntries(nodes.map(n => [n.dataset.i, n.innerHTML]));
@@ -456,7 +457,7 @@ function showPhotos(urls, own){
   b.append(im); b.onclick = () => openLb(u); strip.append(b);
  });
  $('gnote').hidden = own;
- if(own){ const h = $('heroimg'); if(h) h.src = urls[Math.floor(Math.random()*urls.length)]; }
+ if(own){ const pick = urls[Math.floor(Math.random()*urls.length)]; ['heroimg','herobg'].forEach(id => { const h = $(id); if(h) h.src = pick; }); }
 }
 async function loadPhotos(){
  try{
