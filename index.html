@@ -63,6 +63,23 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
 .burger .x,.burger[aria-expanded=true] .bars{display:none}.burger[aria-expanded=true] .x{display:block}
 .drawer{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);box-shadow:0 24px 40px #0003;padding:8px 20px 20px}
 .drawer.on{display:block}
+.dd{position:relative}
+.ddt{cursor:pointer;display:inline-flex!important;align-items:center;gap:4px}
+.ddt svg{width:14px;height:14px;transition:transform .2s}
+.dd:hover .ddt svg,.dd:focus-within .ddt svg{transform:rotate(180deg)}
+.ddm{position:absolute;top:100%;left:0;min-width:200px;padding:8px;margin-top:6px;background:var(--card);border-radius:14px;box-shadow:0 14px 30px #4e322633;display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.18s}
+.ddm::before{content:'';position:absolute;left:0;right:0;top:-10px;height:10px}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:none}
+.ddm a{padding:8px 12px!important;border-radius:10px!important;white-space:nowrap}
+.dd2{position:relative}
+.dd2>a{display:flex!important;align-items:center;justify-content:space-between;gap:14px}
+.dd2>a::after{content:'›';font-size:18px;line-height:1;color:var(--soft)}
+.ddm2{position:absolute;left:100%;top:-8px;margin-left:6px;min-width:190px;padding:8px;background:var(--card);border-radius:14px;box-shadow:0 14px 30px #4e322633;display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;transform:translateX(-4px);transition:.18s}
+.ddm2::before{content:'';position:absolute;top:0;bottom:0;left:-10px;width:10px}
+.dd2:hover>.ddm2,.dd2:focus-within>.ddm2{opacity:1;visibility:visible;transform:none}
+.dsub .dsub2 a{padding:7px 4px 7px 42px!important;font-size:15px!important}
+.dsub .dsub2 a::before{content:"– ";color:var(--line)}
+.dsub a{padding:9px 4px 9px 22px!important;font-size:16px!important;font-weight:600!important;color:var(--soft)}
 .drawer a{display:block;padding:13px 4px;font-size:19px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
 .drawer .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;font-weight:700}
 @media(max-width:1180px){.menu,.nav>.soc,.nav>.lang{display:none}.burger{display:inline-flex}}
@@ -74,7 +91,7 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
    <span><b>КСК <span id="fav">Фавор</span></b><small data-i="sub">Рівненського ПДМ</small></span>
   </a>
   <nav class="menu">
-   <a href="#top" class="on" data-i="m0">Головна</a><a href="#about" data-i="m1">Про нас</a><a href="#services" data-i="m4">Послуги</a><a href="#photo" data-i="m3">Галерея</a><a href="#values" data-i="m2">Цінності</a><a href="#contacts" data-i="m5">Контакти</a>
+   <a href="#top" class="on" data-i="m0">Головна</a><a href="about.html" data-i="m1">Про нас</a><div class="dd"><a class="ddt" tabindex="0" role="button" aria-haspopup="true"><span data-i="m4">Послуги</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm"><a href="riding.html" data-i="sv1">Верхова їзда</a><a href="hippotherapy.html" data-i="sv3">Іпотерапія</a><a href="photoshoot.html" data-i="sv4">Фотосесія з конем</a><a href="competitions.html" data-i="sv5">Кінні змагання</a><a href="volunteer.html" data-i="sv6">Волонтерські проєкти</a></div></div><a href="gallery.html" data-i="mg">Галерея</a><a href="contacts.html" data-i="m5">Контакти</a>
   </nav>
   <div class="soc">
    <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2c-.3 0-1.3-.2-2.5-.2C12 2 10.5 3.5 10.5 6.2V8H8v3.2h2.5V22H14V11.2h2.7l.4-3.2z"/></svg></a>
@@ -84,7 +101,7 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  </div>
  <nav class="drawer" id="drawer">
-  <a href="#about" data-i="d1">Про нас</a><a href="#values" data-i="d2">Наші цінності</a><a href="#photo" data-i="d3">Галерея</a><a href="#services" data-i="d4">Ціни</a><a href="#contacts" data-i="d5">Контакти</a>
+  <a href="about.html" data-i="d1">Про нас</a><a data-i="d4" style="cursor:default">Послуги</a><div class="dsub"><a href="riding.html" data-i="sv1">Верхова їзда</a><a href="hippotherapy.html" data-i="sv3">Іпотерапія</a><a href="photoshoot.html" data-i="sv4">Фотосесія з конем</a><a href="competitions.html" data-i="sv5">Кінні змагання</a><a href="volunteer.html" data-i="sv6">Волонтерські проєкти</a></div><a href="gallery.html" data-i="dg">Галерея</a><a href="contacts.html" data-i="d5">Контакти</a>
   <div class="row"><span data-i="d6">Мова</span><div class="lang" role="group" aria-label="Language"><button data-l="ua" aria-pressed="true">UA</button><button data-l="en" aria-pressed="false">EN</button></div></div>
  </nav>
 </header>
@@ -92,22 +109,27 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
 <style>
 .hero{min-height:min(86vh,704px);display:grid;align-items:center;padding:40px 0 110px;margin-top:-76px;padding-top:116px}
 .hero>.ph{position:absolute;inset:0;z-index:-1}
-.hero>.ph img.hbg{position:absolute;left:-40px;top:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(28px)}
-.hero>.ph img.hmain{position:absolute;top:0;right:0;width:70%;height:100%;object-position:45% 35%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
-.hero>.ph::after{content:'';position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 60px,#000 150px);mask-image:linear-gradient(180deg,transparent 0,transparent 60px,#000 150px);background:linear-gradient(90deg,#fcf8ef 0,color-mix(in srgb,#fcf8ef 85%,transparent) 28%,color-mix(in srgb,#fcf8ef 20%,transparent) 50%,transparent 62%)}
+.hero>.ph img.hbg{position:absolute;left:-120px;top:-120px;width:calc(100% + 240px);height:calc(100% + 240px);filter:blur(28px)}
+.hero>.ph img.hmain{position:absolute;top:0;right:0;width:70%;height:100%;object-position:45% 35%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+.hero>.ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,#fcf8ef 80%,transparent) 0,color-mix(in srgb,#fcf8ef 45%,transparent) 25%,transparent 50%)}
 .hero .wrap{width:100%}
-.htext{max-width:520px}
+.htext{width:fit-content;max-width:100%;position:relative;top:28px;isolation:isolate}
+.htext::before{content:'';position:absolute;top:-60px;left:-55px;right:-55px;height:230px;z-index:-1;border-radius:60px;background:color-mix(in srgb,#fcf8ef 82%,transparent);filter:blur(22px)}
+.htext::after{content:'';position:absolute;top:140px;left:-55px;right:34%;bottom:110px;z-index:-1;border-radius:60px;background:color-mix(in srgb,#fcf8ef 82%,transparent);filter:blur(22px)}
+.hero p{position:relative;width:fit-content}
+.hero p::before{content:'';position:absolute;inset:-40px -55px -50px -55px;z-index:-1;border-radius:60px;background:color-mix(in srgb,#fcf8ef 82%,transparent);filter:blur(22px)}
+.hero p::after{content:'';position:absolute;top:-150px;left:-55px;width:min(470px,calc(100vw - 20px));height:125px;z-index:-1;border-radius:60px;background:color-mix(in srgb,#fcf8ef 82%,transparent);filter:blur(22px)}
 .hero h1{font-size:clamp(52px,7.4vw,92px);line-height:.72;transform:rotate(-6deg);transform-origin:0 0;white-space:nowrap;margin-top:34px}
 .hero h1::after{content:' ♡';font-size:.55em;vertical-align:.15em}
 .swoosh{display:block;width:min(340px,72%);height:22px;margin:0 0 0 2%;transform:rotate(-6deg);color:var(--brown)}
-.hero p{font-size:18px;line-height:1.55;margin:26px 0 0;max-width:32ch;font-weight:600;color:#3a2e22}
+.hero p{font-size:18px;line-height:1.55;margin:54px 0 0;max-width:32ch;font-weight:600;color:#3a2e22}
 .badge{position:absolute;left:clamp(20px,36%,520px);bottom:120px;display:flex;align-items:center;gap:10px;background:var(--green);color:#fff;font:700 clamp(30px,3.4vw,42px)/.95 Caveat,cursive;padding:14px 26px;clip-path:polygon(2% 12%,30% 4%,62% 9%,98% 0,96% 40%,100% 88%,60% 96%,28% 90%,0 100%,4% 55%);transform:rotate(-8deg)}
 .badge svg{width:46px;height:46px;flex:none}
 .hero .tear{bottom:-1px}
-@media(max-width:760px){.hero>.ph img.hmain{width:100%;-webkit-mask-image:none;mask-image:none;object-position:60% 35%}.hero>.ph::after{background:linear-gradient(180deg,color-mix(in srgb,#fcf8ef 92%,transparent) 0,color-mix(in srgb,#fcf8ef 70%,transparent) 60%,color-mix(in srgb,#fcf8ef 25%,transparent))}.badge{position:relative;left:auto;bottom:auto;display:inline-flex;margin-top:28px}.hero{padding-bottom:70px}}
+@media(max-width:760px){.hero>.ph img.hmain{width:100%;-webkit-mask-image:none;mask-image:none;object-position:60% 35%}.badge{position:relative;left:auto;bottom:auto;display:inline-flex;margin-top:28px}.hero{padding-bottom:70px}}
 </style>
 <section class="hero" id="top">
- <div class="ph"><img class="hbg" id="herobg" src="https://images.unsplash.com/photo-1613387937499-3aa38e2c36c4?auto=format&fit=crop&w=1800&q=75" alt="" onerror="this.remove()"><img class="hmain" id="heroimg" src="https://images.unsplash.com/photo-1613387937499-3aa38e2c36c4?auto=format&fit=crop&w=1800&q=75" alt="" onerror="this.remove()"></div>
+ <div class="ph"><img class="hbg" id="herobg" src="img/hero-rider.jpg" alt="" onerror="this.remove()"><img class="hmain" id="heroimg" src="img/hero-rider.jpg" alt="" onerror="this.remove()"></div>
  <div class="wrap">
   <div class="htext">
    <h1 data-i="h1">Кінь — друг,<br>який розуміє<br>без слів</h1>
@@ -115,18 +137,18 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
    <p data-i="h2">Приймає тебе таким, яким ти є.<br>Допомагає повірити в себе.<br>Робить крок разом із тобою.</p>
   </div>
  </div>
- <svg class="tear" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><use href="#tearp"/></svg>
 </section>
 
 <style>
-.dirs{padding:8px 0 34px}
-.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.dirs{padding:21px 0}
+.dgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .d{display:flex;gap:12px;align-items:center;text-decoration:none}
 .d i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;overflow:hidden;color:#fff;flex:none;box-shadow:0 4px 10px #0002}
-.d i svg{width:30px;height:30px}
+.d i svg{width:36px;height:36px}
 .d b{display:block;font-size:15px;line-height:1.2;color:var(--brown)}
 .d small{display:block;font-size:13px;line-height:1.3;color:var(--soft)}
-@media(max-width:960px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.dgrid{grid-template-columns:1fr}}
 </style>
 <section class="dirs" aria-label="Напрями">
@@ -136,27 +158,30 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
 <style>
 .about{background:var(--card);padding:0}
 .agrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,.55fr);align-items:center;min-height:360px}
-.about .ph{align-self:stretch;min-height:320px}
-.about .ph::after{content:'';position:absolute;top:0;bottom:0;right:-1px;width:28px;background:var(--card);clip-path:polygon(100% 0,40% 0,70% 8%,20% 17%,60% 26%,10% 36%,55% 47%,25% 58%,70% 69%,15% 79%,60% 89%,30% 100%,100% 100%)}
+.about .ph{align-self:center;height:432px;-webkit-mask-image:url(img/grunge-mask.png);mask-image:url(img/grunge-mask.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.about .ph img{position:absolute;inset:0}
 .atext{padding:44px 36px}
 .atext h2{display:inline-block;position:relative}
 .atext h2::after{content:'';position:absolute;left:0;right:-10px;bottom:-6px;height:3px;border-radius:3px;background:var(--brown);transform:rotate(-2deg)}
 .atext p{color:var(--soft);margin:18px 0 0;max-width:52ch}
-.atext .btn{margin-top:22px}
-.aside{text-align:center;padding:20px;position:relative}
-.aside .hand{font-size:34px;transform:rotate(-8deg)}
-.aside svg{width:44px;height:44px;color:var(--brown);margin-top:14px}
+.atext h2+p{margin-top:46px}
+.atext .btn{margin-top:46px}
+.aside{text-align:center;padding:20px;position:relative;left:-48px}
+.aside .hand{font-size:34px;transform:rotate(-8deg);color:color-mix(in srgb,#4e3226 90%,#000);text-shadow:0 3px 6px #4e322670;filter:blur(.25px)}
+.aside svg{width:44px;height:44px;color:var(--brown);margin-top:14px;filter:drop-shadow(0 3px 6px #4e32264e) drop-shadow(0 3px 6px #4e32264e) blur(.25px)}
 .sprig{position:absolute;color:#7d9a5c;opacity:.55;width:60px;height:120px;pointer-events:none}
-@media(max-width:900px){.agrid{grid-template-columns:1fr}.about .ph{min-height:260px}.about .ph::after{display:none}.atext{padding:32px 20px 10px}.aside{padding-bottom:36px}}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}.about .ph{min-height:260px}.atext{padding:32px 20px 10px}.aside{padding-bottom:36px}}
 </style>
+<style>.divider{border:0;height:2px;margin:0 auto 28px;width:min(1560px,100%);background:linear-gradient(90deg,transparent,#c9b48f 5%,#c9b48f 95%,transparent);box-shadow:0 3px 6px -1px #4e322630}</style>
+<hr class="divider">
 <section class="about" id="about">
  <div class="agrid">
-  <div class="ph"><img src="https://images.unsplash.com/photo-1706544801364-efc8f3c97f88?auto=format&fit=crop&w=1100&q=75" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div class="ph"><img src="img/about-child-helmet.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
   <div class="atext">
    <h2 data-i="a1">Про нас</h2>
    <p data-i="a2">КСК «Фавор» Рівненського ПДМ — це не просто кінний клуб. Це простір довіри, підтримки та розвитку, де кожен — і маленький, і дорослий — може знайти свого коня, свій шлях і свою мету.</p>
    <p data-i="a3">Ми поєднуємо спорт, терапію, освіту та соціальні проєкти, щоб допомагати людям відкривати в собі силу, впевненість і радість життя.</p>
-   <a class="btn" href="#services"><span data-i="a4">Дізнатися більше</span> →</a>
+   <a class="btn" href="about.html"><span data-i="a4">Дізнатися більше</span> →</a>
   </div>
   <div class="aside">
    <div class="hand" data-i="a0">Разом<br>до кращого<br>майбутнього</div>
@@ -166,32 +191,60 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
 </section>
 
 <style>
-.photo{padding:56px 0 40px}
+.photo{padding:56px 0 40px;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;min-height:511px}
+@media(max-width:900px){.photo{min-height:0}}
 .pgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.6fr);gap:28px;align-items:center}
 .pintro h2{display:flex;align-items:center;gap:12px}
-.pintro h2 svg{width:34px;height:34px;color:var(--brown)}
-.pintro .hand{font-size:28px;margin:10px 0 8px;color:var(--soft)}
-.pintro p{margin:0 0 20px;color:var(--soft);max-width:30ch}
+.pcam{position:absolute;top:0;bottom:0;left:calc(80.36% - 48px);width:19.64%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.pcam svg{width:44px;height:44px;color:var(--brown);filter:drop-shadow(0 3px 6px #4e32264e) drop-shadow(0 3px 6px #4e32264e) blur(.25px)}
+.cardsw{margin-right:calc(84px + 9.82vw)}
+@media(min-width:1240px){.cardsw{margin-right:max(0px,calc(704px - 40.18vw))}}
+@media(max-width:900px){.pcam{display:none}.cardsw{margin-right:0}}
+.pintro h2 span{position:relative;display:inline-block}
+.pintro h2 span::after{content:"";position:absolute;left:0;right:-10px;bottom:-6px;height:3px;border-radius:3px;background:var(--brown);transform:rotate(-2deg)}
+.pintro .hand{font-size:28px;margin:46px 0 8px;color:var(--soft)}
+.pintro p{margin:0 0 46px;color:var(--soft);max-width:30ch}
 .cardsw{position:relative}
 .cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px}
 .cards::-webkit-scrollbar{display:none}
-.pc{flex:0 0 calc((100% - 42px)/4);min-width:200px;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:var(--green);color:#fff;text-decoration:none;box-shadow:0 8px 20px #0002}
-.pc .ph{aspect-ratio:4/4.3}
+.pc{flex:0 0 calc((100% - 42px)/4);min-width:200px;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:var(--green);color:#fff;text-decoration:none}
+.pc .ph{aspect-ratio:4/5.16}
 .pc div.lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 12px;position:relative}
-.pc div.lbl::before{content:'';position:absolute;left:0;right:0;top:-12px;height:14px;background:var(--green);clip-path:polygon(0 60%,8% 30%,18% 55%,30% 20%,42% 50%,55% 15%,68% 45%,80% 10%,92% 40%,100% 20%,100% 100%,0 100%)}
+.pc .ph{-webkit-mask-image:url(img/grunge-mask-b.png);mask-image:url(img/grunge-mask-b.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .pc span{font:700 22px/1 Caveat,cursive}
 .pc em{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font-style:normal;font-weight:800;flex:none}
 .cnext{position:absolute;right:-16px;top:42%;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);box-shadow:0 4px 12px #0003;font-size:20px;cursor:pointer;color:var(--brown)}
+@media(min-width:901px){.pc{min-width:0}}
+/* іконка фотоапарата тимчасово прихована: щоб повернути — видалити наступний рядок */
+.pcam{display:none!important}.cardsw{margin-right:0!important}
 @media(max-width:900px){.pgrid{grid-template-columns:1fr}.pc{flex-basis:62%}.cnext{right:4px}}
 </style>
-<section class="photo" id="photo">
+<hr class="divider" style="width:min(780px,100%);margin:28px auto 0">
+<section class="photo" id="riding">
  <svg class="sprig" style="left:-10px;top:10px" aria-hidden="true"><use href="#leaf"/></svg>
  <div class="wrap pgrid">
   <div class="pintro">
-   <h2><span data-i="p0">Фотосесії</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/></svg></h2>
+   <h2><span data-i="r0">Верхова їзда</span></h2>
+   <div class="hand" data-i="r1">Свобода, рух і довіра…</div>
+   <p data-i="r2">Заняття з інструктором для дітей і дорослих — від першого знайомства з конем до впевненої їзди.</p>
+   <a class="btn" href="riding.html"><span data-i="r3">Переглянути галерею</span> →</a>
+  </div>
+  <div class="cardsw">
+   <div class="cards" id="rcards"></div>
+   <button class="cnext" id="rnext" aria-label="Next">›</button>
+  </div>
+ </div>
+</section>
+<hr class="divider" style="width:min(780px,100%);margin:0 auto">
+<section class="photo" id="photo">
+ <div class="pcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/></svg></div>
+ <svg class="sprig" style="left:-10px;top:10px" aria-hidden="true"><use href="#leaf"/></svg>
+ <div class="wrap pgrid">
+  <div class="pintro">
+   <h2><span data-i="p0">Фотосесії</span></h2>
    <div class="hand" data-i="p1">Краса, емоції, ви і кінь…</div>
    <p data-i="p2">Професійні фотосесії на природі з нашими чудовими кіньми. Це не просто фото — це історія вашого зв'язку.</p>
-   <a class="btn" href="#gallery"><span data-i="p3">Переглянути галерею</span> →</a>
+   <a class="btn" href="gallery.html#photoshoot"><span data-i="p3">Переглянути галерею</span> →</a>
   </div>
   <div class="cardsw">
    <div class="cards" id="cards"></div>
@@ -199,6 +252,7 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
   </div>
  </div>
 </section>
+<hr class="divider" style="width:min(780px,100%);margin:0 auto 28px">
 
 <style>
 .gallery{padding:10px 0 56px}
@@ -211,7 +265,7 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
 .lb img{max-width:100%;max-height:86vh;border-radius:12px}
 .lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;font-size:22px;cursor:pointer}
 </style>
-<section class="gallery" id="gallery">
+<section class="gallery" id="gallery" hidden style="display:none">
  <div class="wrap">
   <h3 data-i="g1">Галерея</h3>
   <div class="strip" id="strip" tabindex="0"></div>
@@ -220,59 +274,15 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-m
  <div class="lb" id="lb" role="dialog" aria-modal="true"><img id="lbimg" alt=""><button id="lbx" aria-label="Close">✕</button></div>
 </section>
 
-<style>
-.values{background:var(--card);padding:0}
-.vgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,.5fr);align-items:stretch;min-height:330px}
-.vimg{position:relative}
-.vimg .ph{position:absolute;inset:0}
-.vimg .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0005)}
-.vimg .hand{position:absolute;right:8%;top:16%;color:#fff;font-size:clamp(30px,3.2vw,42px);transform:rotate(-8deg);text-shadow:0 2px 8px #0006;z-index:1}
-.vlist{padding:34px 30px}
-.vlist h2{font-size:40px;display:inline-block;position:relative;margin-bottom:12px}
-.vlist h2::after{content:'';position:absolute;left:0;right:-6px;bottom:-4px;height:2px;background:var(--brown);transform:rotate(-2deg)}
-.vi{display:flex;gap:12px;align-items:center;margin-top:12px}
-.vi i{width:36px;height:36px;border:1.5px solid var(--brown);border-radius:50%;display:grid;place-items:center;color:var(--brown);flex:none}
-.vi i svg{width:18px;height:18px}
-.vi b{display:block;font-size:15px;line-height:1.2;color:var(--brown)}
-.vi small{display:block;font-size:13px;color:var(--soft);line-height:1.25}
-.vimg2 .ph::before{content:'';position:absolute;top:0;bottom:0;left:-1px;width:24px;background:var(--card);z-index:1;clip-path:polygon(0 0,60% 0,30% 9%,80% 18%,35% 28%,85% 38%,40% 49%,75% 60%,30% 71%,80% 82%,40% 92%,70% 100%,0 100%)}
-.vimg2 .ph::after{display:none}
-.vside{padding:20px 10px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative}
-.vside .hand{font-size:30px;transform:rotate(-6deg)}
-.vside svg{width:40px;height:40px;color:var(--brown);margin-top:14px}
-@media(max-width:1000px){.vgrid{grid-template-columns:1fr 1fr}.vimg{min-height:280px}}
-@media(max-width:620px){.vgrid{grid-template-columns:1fr}}
-</style>
-<section class="values" id="values">
- <div class="vgrid">
-  <div class="vimg"><div class="ph"><img src="https://images.unsplash.com/photo-1582903654782-6ee8f243ec7e?auto=format&fit=crop&w=1000&q=75" alt="" loading="lazy" onerror="this.remove()"></div><div class="hand" data-i="v0">Тут тебе<br>розуміють<br>без слів… ♡</div></div>
-  <div class="vlist"><h2 data-i="v1">Наші цінності</h2><div id="vitems"></div></div>
-  <div class="vimg vimg2"><div class="ph"><img src="https://images.unsplash.com/photo-1500860493377-0d3a3e600356?auto=format&fit=crop&w=1000&q=75" alt="" loading="lazy" onerror="this.remove()"></div></div>
-  <div class="vside"><div class="hand" data-i="v9">Крок<br>до мети<br>починається<br>з довіри</div><svg aria-hidden="true"><use href="#shoe"/></svg><svg class="sprig" style="position:absolute;right:0;bottom:0" aria-hidden="true"><use href="#leaf"/></svg></div>
- </div>
-</section>
+
+
+
 
 <style>
-.services{padding:64px 0}
-.services .sub{color:var(--soft);font-size:14px;margin:8px 0 0}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
-.s{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px}
-.s h3{font:800 18px/1.3 Nunito,sans-serif;color:var(--brown)}
-.s p{margin:0;color:var(--soft);flex:1;font-size:15px}
-.price{display:flex;align-items:baseline;gap:6px;margin-top:8px}
-.price b{font-size:26px;color:var(--green);font-weight:800}
-.price span{color:var(--soft);font-size:14px}
-</style>
-<section class="services" id="services">
- <div class="wrap">
-  <h2 data-i="s1">Послуги та ціни</h2>
-  <p class="sub" data-i="s2">Ціни тестові — для перевірки сайту.</p>
-  <div class="sgrid" id="sgrid"></div>
- </div>
-</section>
-
-<style>
-.contacts{padding:0 0 64px}
+.contacts{padding:36px 0 64px}
+.contacts h2{display:inline-block;position:relative}
+.contacts h2::after{content:'';position:absolute;left:0;right:-10px;bottom:-6px;height:3px;border-radius:3px;background:var(--brown);transform:rotate(-2deg)}
+.contacts h2+.clist{margin-top:46px}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:stretch}
 .clist{display:grid;gap:12px;margin:22px 0}
 .ci{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;text-decoration:none;min-height:60px}
@@ -343,7 +353,7 @@ footer .soc a{background:#ffffff1f;width:38px;height:38px}
    <div class="fslog"><div class="hand" data-i="ft1">Кінь — це не просто тварина.<br>Це душа, яка поруч…</div><svg aria-hidden="true"><use href="#horsehead"/></svg></div>
   </div>
   <div class="fbot">
-   <nav><a href="#top" data-i="n0">Головна</a><a href="#about" data-i="n1">Про нас</a><a href="#services" data-i="n2">Послуги</a><a href="#photo" data-i="n3">Галерея</a><a href="#contacts" data-i="n4">Контакти</a></nav>
+   <nav><a href="#top" data-i="n0">Головна</a><a href="about.html" data-i="n1">Про нас</a><a href="gallery.html" data-i="n3">Галерея</a><a href="contacts.html" data-i="n4">Контакти</a></nav>
    <span data-i="cp">© 2026 КСК Фавор. Усі права захищені.</span>
   </div>
  </div>
@@ -353,43 +363,53 @@ footer .soc a{background:#ffffff1f;width:38px;height:38px}
 {
 /* ===== НАЛАШТУВАННЯ ГАЛЕРЕЇ: фото з папки photos ===== */
 const CONFIG = { githubUser: 'hats2-art', githubRepo: 'KSK-Favor', folder: 'photos', branch: 'main' };
-const U = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
+/* Фото сайту лежать у папці img (на комп'ютері: Pictures\кони-сайт) */
+const U = (name) => `img/${name}`;
 
-const EN = {
- sub:'Rivne Youth Palace',sub2:'Rivne Youth Palace',m0:'Home',m1:'About',m2:'Values',m3:'Gallery',m4:'Services',m5:'Contacts',
- d1:'About us',d2:'Our values',d3:'Gallery',d4:'Prices',d5:'Contacts',d6:'Language',
+const EN = {mg:'Gallery',dg:'Gallery',
+ sub:'Rivne Youth Palace',sub2:'Rivne Youth Palace',m0:'Home',m1:'About',m2:'Values',m3:'Photo shoots',fc1:'Individual',fc2:'Kids',fc3:'Family',fc4:'Couples',m4:'Services',m5:'Contacts',
+ d1:'About us',d2:'Our values',d3:'Photo shoots',d4:'Services',sv1:'Horse riding',sv2:'Lessons with an instructor',sv3:'Hippotherapy',sv4:'Photo shoot with a horse',sv5:'Riding competitions',sv6:'Volunteer projects',d5:'Contacts',d6:'Language',
  h0:'A step<br>to the goal',h1:'A horse is a friend<br>who understands<br>without words',h2:'It accepts you as you are.<br>Helps you believe in yourself.<br>Takes the step together with you.',
  a0:'Together<br>towards a better<br>future',a1:'About us',
  a2:'KSK “Favor” of the Rivne Youth Palace is more than a riding club. It is a space of trust, support and growth, where everyone — young or grown-up — can find their horse, their path and their goal.',
  a3:'We combine sport, therapy, education and social projects to help people discover strength, confidence and the joy of life.',a4:'Learn more',
- p0:'Photo shoots',p1:'Beauty, emotions, you and a horse…',p2:'Professional outdoor photo shoots with our wonderful horses. Not just photos — the story of your bond.',p3:'View gallery',
+ r0:'Horse riding',r1:'Freedom, motion and trust…',r2:'Lessons with an instructor for children and adults — from your first meeting with a horse to confident riding.',r3:'View gallery',p0:'Photo shoots',p1:'Beauty, emotions, you and a horse…',p2:'Professional outdoor photo shoots with our wonderful horses. Not just photos — the story of your bond.',p3:'View gallery',
  g1:'Gallery',g2:'Photos from the <b>photos</b> folder will appear here automatically.',
  v0:'Here you are<br>understood<br>without words… ♡',v1:'Our values',v9:'A step<br>to the goal<br>starts<br>with trust',
- s1:'Services & prices',s2:'Prices are for testing only.',
+ s1:'Services',s2:'Prices are for testing only.',
  c1:'Contacts',c2:'Phone',c3:'Address',c4:'1 Kinna St, Rivne',c5:'Test contacts — replace with real ones.',c6:'Open in maps →',
  f1:'Rivne, Rivne Youth Palace',ft1:'A horse is not just an animal.<br>It is a soul beside you…',
  n0:'Home',n1:'About',n2:'Services',n3:'Gallery',n4:'Contacts',cp:'© 2026 KSK Favor. All rights reserved.',
  per:{lesson:'/ 30 min',hour:'/ hour',session:'/ session',from:'from',free:'free'}
 };
 const ICON = {
- horse:'<svg style="width:40px;height:40px;margin:10px 0 0 4px" viewBox="0 0 64 64"><path fill="currentColor" d="M35 12.5 35.6 2.5 39 10.6 42 3 42.6 12C44 15 46 18.4 48 21.6 53 29 57.6 38 60 47 61.4 52.4 62 58 62 64H38.6C39.4 58 39.2 51.4 37.8 45.4 37.4 44 36.8 43.2 36.6 43.2 36.8 46.6 35.4 50 32.4 51.6 29.4 53.2 25.6 52.8 22.6 52 21 53.8 18.6 54.6 16.2 54.2 13.8 54.8 11 54.2 9.2 52.6 7.2 50.8 6.6 48 7.6 45.4 8.4 43.2 9.8 41.2 11.4 39.2 15.6 33.6 20 27.6 24.6 21.6 27.6 17.8 31.2 14.6 35 12.5Z"/><path fill="currentColor" d="M42 9.6C47.4 9.2 52.4 12 55 16.6 56.8 19.8 57.4 23.6 59.6 26.4 61 28.2 62.6 29.2 64 29.6 60.6 31 57.2 29.8 55 27.4 55.6 32.4 58.4 36.6 62.4 39.6 57.4 40.2 53.4 37.2 51.4 32.8 51.6 38.4 54.2 43.4 58.4 46.8 53 46.6 49.4 42 48 36.8Z"/><g fill="none" stroke="#3a4f24" stroke-linecap="round" stroke-linejoin="round"><path d="M24.4 22.6C25.8 21.2 28 21 29.4 22 28 23.4 26 23.7 24.4 22.6Z" fill="#3a4f24" stroke-width=".8"/><path d="M9.4 46.8C10.2 45.6 11.8 45.4 12.6 46.4" stroke-width="1.3"/><path d="M9.6 51C11.8 51.8 14.4 51.6 16.2 50.4" stroke-width="1"/><path d="M22.6 52C26.6 49.2 29 44.6 28.4 39.6 28 36 25.8 33.4 22.6 33" stroke-width="1.3"/><path d="M33.6 15.4C31.4 18 29.8 20.4 28.6 22.2" stroke-width=".9" opacity=".55"/><path d="M41.6 30C43.6 38 44.2 46 43.2 55" stroke-width="1" opacity=".45"/></g></svg>',
+ horse:'<svg style="width:40px;height:40px" viewBox="0 0 200 165" fill="currentColor"><path fill-rule="evenodd" d="M62 129 61 128 60 128 60 128 58 125 57 125 52 121 50 122 41 125 30 148 30 149 28 154 28 157 30 156 32 154 40 141 41 140 42 138 46 133 47 132 54 132 55 132 63 131ZM144 118 144 121 143 122 142 125 138 129 138 130 144 138 144 138 146 140 146 141 152 148 160 159 163 162 164 162 164 159 162 154 161 152 160 149 158 145 158 144 152 132 150 131 146 122 146 121 144 118ZM41 101 36 106 33 107 31 108 30 108 27 109 17 110 11 113 4 119 2 124 7 120 23 120 23 119 26 119 26 118 28 118 29 118 31 118 32 117 33 117 36 114 37 114 40 111 40 109 41 108 40 107 41 106ZM162 91 164 96 167 98 171 100 174 100 175 100 176 100 179 98 180 97 183 90 181 89 181 92 180 92 180 93 179 95 175 98 172 98 170 97 166 94 164 89ZM126 47 126 47 128 46 131 45 135 45 136 44 139 45 141 46 144 49 146 54 148 53 146 48 142 44 138 42 131 42 129 44ZM172 43 168 46 166 49 165 53 164 54 162 54 161 55 160 54 160 55 158 55 155 57 154 57 145 61 137 67 128 76 127 76 127 77 122 78 104 77 81 60 82 59 82 59 85 59 85 60 86 60 87 58 89 57 100 53 102 51 102 49 104 43 104 44 104 52 105 52 105 68 107 70 111 70 115 67 116 66 117 66 123 60 124 60 131 54 132 52 132 50 129 51 114 59 114 58 115 57 115 42 116 42 115 36 112 32 111 32 102 26 97 26 94 28 92 30 91 30 84 36 83 36 82 38 81 38 72 45 71 45 64 52 61 57 61 62 62 62 62 64 64 68 66 69 68 71 75 75 76 76 79 77 80 78 81 78 84 80 85 81 90 84 93 85 97 88 98 105 98 109 98 109 96 103 96 102 96 102 95 99 94 93 93 92 93 91 92 90 90 90 82 86 78 84 75 83 74 83 63 78 60 78 59 79 58 79 55 80 54 80 51 82 46 87 44 94 44 101 44 102 44 104 45 106 48 112 57 120 62 125 63 125 65 128 66 133 66 137 64 139 66 143 86 162 86 162 87 164 89 164 89 160 75 138 75 137 78 132 78 131 79 130 79 126 80 125 80 121 80 120 81 118 88 117 88 118 91 118 92 118 95 118 96 119 98 119 100 120 100 123 101 123 102 123 102 120 104 118 104 116 104 115 106 103 106 102 107 103 107 106 107 106 107 120 110 120 111 121 113 121 114 122 118 122 119 122 118 136 118 136 117 140 114 144 113 144 110 148 109 148 97 159 96 162 98 162 108 156 110 155 110 155 123 146 125 144 130 129 135 124 138 123 141 119 144 106 148 97 153 90 160 84 165 80 163 78 163 74 164 72 164 72 164 75 166 76 172 79 184 82 190 86 192 86 192 86 195 85 196 84 198 81 198 77 197 74 173 54ZM114 2 110 4 108 7 106 10 107 10 106 13 106 20 108 24 113 28 117 30 124 29 127 27 131 23 134 18 133 11 131 7 127 3 122 2Z"/></svg>',
  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>',
  people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M11 19c0-3 2.5-5 5-5s5 2 5 5"/></svg>',
  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
  leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14zM5 19l7-7"/></svg>',
+ camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/></svg>',
  hands:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l4-4 4 3 4-3 4 4-8 8z"/></svg>'
 };
+const PAGES = {"riding": "riding.html", "hippotherapy": "hippotherapy.html", "photoshoot": "photoshoot.html", "competitions": "competitions.html", "volunteer": "volunteer.html"};
 const DIRS = [
- {c:'#3a4f24',i:'horse',ua:['Верхова їзда','для дітей та дорослих'],en:['Horse riding','for children and adults']},
- {c:'#c8862e',i:'heart',ua:['Іпотерапія','для дітей, ветеранів та людей з особливими потребами'],en:['Hippotherapy','for children, veterans and people with special needs']},
- {c:'#3a4f24',i:'star',ua:['Дитячі кінні змагання','та юні свята'],en:['Kids riding competitions','and young riders’ celebrations']},
- {c:'#4e3226',i:'leaf',ua:['Волонтерські проєкти','підтримка та реабілітація захисників'],en:['Volunteer projects','support and rehabilitation for defenders']}
+ {id:'riding',c:'#3a4f24',i:'horse',ua:['Верхова їзда','для дітей та дорослих'],en:['Horse riding','for children and adults']},
+ {id:'hippotherapy',c:'#c8862e',i:'heart',ua:['Іпотерапія','для дітей, ветеранів та людей з особливими потребами'],en:['Hippotherapy','for children, veterans and people with special needs']},
+ {id:'photoshoot',c:'#4e3226',i:'camera',ua:['Фотосесія з конем','індивідуальні, дитячі та сімейні'],en:['Photo shoot with a horse','individual, kids and family']},
+ {id:'competitions',c:'#3a4f24',i:'star',ua:['Кінні змагання','та юні свята'],en:['Riding competitions','and young riders’ celebrations']},
+ {id:'volunteer',c:'#4e3226',i:'leaf',ua:['Волонтерські проєкти','підтримка та реабілітація захисників'],en:['Volunteer projects','support and rehabilitation for defenders']}
+];
+const RCARDS = [
+ {img:'card-kids.jpg',id:'kids',ua:'Для дітей',en:'For children'},
+ {img:'gallery-woman-horse.jpg',id:'adults',ua:'Для дорослих',en:'For adults'},
+ {img:'about-child-helmet.jpg',id:'beginners',ua:'Для новачків',en:'For beginners'},
+ {img:'hero-rider.jpg',id:'experienced',ua:'Для досвідчених',en:'For experienced riders'}
 ];
 const CARDS = [
- {img:'photo-1589801167097-5adbc85f0a46',ua:'Індивідуальні фотосесії',en:'Individual photo shoots'},
- {img:'photo-1657446901148-024e2a3dbac1',ua:'Дитячі фотосесії',en:'Kids photo shoots'},
- {img:'photo-1595329200666-da90f7859de2',ua:'Сімейні фотосесії',en:'Family photo shoots'},
- {img:'photo-1595280544618-d5136675b6ae',ua:'Фотосесії для закоханих',en:'Photo shoots for couples'}
+ {id:'individual',img:'card-individual.jpg',ua:'Індивідуальні фотосесії',en:'Individual photo shoots'},
+ {id:'kids',img:'card-kids.jpg',ua:'Дитячі фотосесії',en:'Kids photo shoots'},
+ {id:'family',img:'card-family.jpg',ua:'Сімейні фотосесії',en:'Family photo shoots'},
+ {id:'couples',img:'card-couples.jpg',ua:'Фотосесії для закоханих',en:'Photo shoots for couples'}
 ];
 const VALUES = [
  {i:'heart',ua:['Довіра','між людиною і конем'],en:['Trust','between a person and a horse']},
@@ -398,17 +418,14 @@ const VALUES = [
  {i:'people',ua:['Дружня атмосфера','для кожного'],en:['Friendly atmosphere','for everyone']}
 ];
 const SERVICES = [
- {ua:['Верхова їзда для новачків','Знайомство з конем, посадка, перші кроки та рись з інструктором.'],en:['Riding for beginners','Meeting the horse, seat, first walk and trot with an instructor.'],p:'500',u:'lesson'},
- {ua:['Тренування з інструктором','Індивідуальні заняття для тих, хто вже тримається в сідлі.'],en:['Lessons with an instructor','Private training for riders who already feel at home in the saddle.'],p:'800',u:'hour'},
+ {ua:['Верхова їзда','Заняття для дітей і дорослих: від першого знайомства з конем до впевненої їзди з інструктором.'],en:['Horse riding','Lessons for children and adults: from meeting the horse to confident riding with an instructor.'],p:'500',u:'lesson'},
  {ua:['Іпотерапія','Заняття для дітей і дорослих з особливими потребами під наглядом фахівця.'],en:['Hippotherapy','Sessions for children and adults with special needs, guided by a specialist.'],p:'600',u:'session'},
- {ua:['Заняття з психологом','Робота з емоціями, стресом і довірою разом із конем.'],en:['Sessions with a psychologist','Working through emotions, stress and trust together with a horse.'],p:'900',u:'session'},
- {ua:['Кінна прогулянка','Прогулянка полями та лісом у супроводі інструктора.'],en:['Horseback trail ride','A ride through fields and forest accompanied by an instructor.'],p:'700',u:'hour'},
  {ua:['Фотосесія з конем','Індивідуальні, дитячі, сімейні та романтичні фотосесії на природі.'],en:['Photo shoot with a horse','Individual, kids, family and couple photo shoots outdoors.'],p:'1500',u:'from'},
- {ua:['Дитячі кінні змагання','Участь у клубних стартах для юних вершників.'],en:['Kids riding competitions','Taking part in club events for young riders.'],p:'300',u:'session'},
+ {ua:['Кінні змагання','Участь у клубних стартах для юних вершників.'],en:['Riding competitions','Taking part in club events for young riders.'],p:'300',u:'session'},
  {ua:['Волонтерські проєкти','Підтримка та реабілітація захисників і їхніх родин.'],en:['Volunteer projects','Support and rehabilitation for defenders and their families.'],p:'0',u:'free'}
 ];
 const PER_UA = {lesson:'/ 30 хв',hour:'/ година',session:'/ заняття',from:'від',free:'безкоштовно'};
-const STOCK = ['photo-1595080435211-c0fe98e5c7eb','photo-1589801167097-5adbc85f0a46','photo-1657446901148-024e2a3dbac1','photo-1595329200666-da90f7859de2','photo-1595280544618-d5136675b6ae','photo-1582903654782-6ee8f243ec7e','photo-1500860493377-0d3a3e600356','photo-1706544801364-efc8f3c97f88','photo-1613387937499-3aa38e2c36c4'].map(id=>U(id,900));
+const STOCK = ['gallery-woman-horse.jpg','card-individual.jpg','card-kids.jpg','card-family.jpg','card-couples.jpg','values-sunset.jpg','values-hand.jpg','about-child-helmet.jpg','hero-rider.jpg'].map(n=>U(n));
 
 const nodes = [...document.querySelectorAll('[data-i]')];
 const UA = Object.fromEntries(nodes.map(n => [n.dataset.i, n.innerHTML]));
@@ -417,14 +434,11 @@ const $ = id => document.getElementById(id);
 
 function render(){
  const L = lang, per = L==='ua' ? PER_UA : EN.per;
- $('dgrid').innerHTML = DIRS.map(d=>`<a class="d" href="#services"><i style="background:${d.c}">${ICON[d.i]}</i><span><b>${d[L][0]}</b><small>${d[L][1]}</small></span></a>`).join('');
- $('cards').innerHTML = CARDS.map(c=>`<a class="pc" href="#gallery"><div class="ph"><img src="${U(c.img,600)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="lbl"><span>${c[L]}</span><em>→</em></div></a>`).join('');
- $('vitems').innerHTML = VALUES.map(v=>`<div class="vi"><i>${ICON[v.i]}</i><span><b>${v[L][0]}</b><small>${v[L][1]}</small></span></div>`).join('');
- $('sgrid').innerHTML = SERVICES.map(s=>{
-  const [t,d] = s[L];
-  const price = s.u==='free' ? `<b>${per.free}</b>` : s.u==='from' ? `<span>${per.from}</span><b>${s.p} ₴</b>` : `<b>${s.p} ₴</b><span>${per[s.u]}</span>`;
-  return `<div class="s"><h3>${t}</h3><p>${d}</p><div class="price">${price}</div></div>`;
- }).join('');
+ $('dgrid').innerHTML = DIRS.map(d=>`<a class="d" href="${PAGES[d.id]}"><i style="background:${d.c}">${ICON[d.i]}</i><span><b>${d[L][0]}</b><small>${d[L][1]}</small></span></a>`).join('');
+ $('rcards').innerHTML = RCARDS.map(c=>`<a class="pc" href="riding.html#${c.id}"><div class="ph"><img src="${U(c.img)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="lbl"><span>${c[L]}</span><em>→</em></div></a>`).join('');
+ $('cards').innerHTML = CARDS.map(c=>`<a class="pc" href="photoshoot.html#${c.id}"><div class="ph"><img src="${U(c.img)}" alt="" loading="lazy" onerror="this.remove()"></div><div class="lbl"><span>${c[L]}</span><em>→</em></div></a>`).join('');
+
+
 }
 function setLang(l){
  lang = l;
@@ -444,6 +458,7 @@ burger.onclick = () => menu(!drawer.classList.contains('on'));
 drawer.querySelectorAll('a').forEach(a => a.onclick = () => menu(false));
 let saved = null; try{ saved = localStorage.getItem('favor-lang'); }catch(e){}
 setLang(saved==='en' ? 'en' : 'ua');
+$('rnext').onclick = () => $('rcards').scrollBy({left: $('rcards').clientWidth*0.5, behavior:'smooth'});
 $('cnext').onclick = () => $('cards').scrollBy({left: $('cards').clientWidth*0.5, behavior:'smooth'});
 
 /* ===== Галерея ===== */

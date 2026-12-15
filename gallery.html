@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Галерея — КСК Фавор</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fcf8ef;--card:#fffdf7;--ink:#2e2418;--soft:#6a5a47;--green:#3a4f24;--deep:#2f4520;--brown:#4e3226;--amber:#c8862e;--line:#e8dcc6;--warm:linear-gradient(135deg,#f3c983,#c98a4a 60%,#6d4a2a)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Caveat,cursive;line-height:1;margin:0;color:var(--brown);font-weight:700}
+a{color:inherit}
+img{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 22px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn:hover{background:var(--deep)}
+
+.top{padding:72px 0 10px}
+.top h1{font-size:clamp(46px,6vw,64px);display:inline-block;position:relative}
+.top h1::after{content:'';position:absolute;left:0;right:-10px;bottom:-6px;height:3px;border-radius:3px;background:var(--brown);transform:rotate(-2deg)}
+.top .sub{font:700 28px/1.1 Caveat,cursive;color:var(--soft);margin:46px 0 0}
+.top p{color:var(--soft);max-width:60ch;margin:10px 0 0}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 26px}
+.tabs button{min-height:42px;padding:8px 18px;border-radius:999px;border:2px solid var(--green);background:none;color:var(--green);font:inherit;font-weight:700;cursor:pointer}
+.tabs button:hover{background:var(--line)}
+.tabs button[aria-pressed=true]{background:var(--green);color:#fff}
+
+.grid{columns:4 240px;column-gap:14px;padding-bottom:30px}
+.grid.grouped{columns:auto}
+.grp{margin:0 0 34px}
+.grp h3{font:700 clamp(30px,3.4vw,38px)/1 Caveat,cursive;color:var(--brown);display:inline-block;position:relative;margin:6px 0 22px}
+.grp h3::after{content:'';position:absolute;left:0;right:-8px;bottom:-5px;height:2px;border-radius:2px;background:var(--brown);transform:rotate(-2deg)}
+.ggrid{columns:4 240px;column-gap:14px}
+.gi{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--warm);cursor:zoom-in;break-inside:avoid;position:relative}
+.gi img{width:100%;height:auto;transition:transform .4s}
+.gi:hover img{transform:scale(1.04)}
+.gi span{position:absolute;left:10px;bottom:10px;padding:2px 10px;border-radius:999px;background:#fffdf7e6;color:var(--brown);font:700 18px/1.3 Caveat,cursive;opacity:0;transition:opacity .25s}
+.gi:hover span,.gi:focus-visible span{opacity:1}
+.empty{color:var(--soft);padding:30px 0 60px}
+.note{color:var(--soft);font-size:14px;margin:0 0 50px}
+
+.lb{position:fixed;inset:0;z-index:60;background:#120d08ee;display:none;place-items:center;padding:60px 70px}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);border-radius:12px;box-shadow:0 20px 60px #0008}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--brown);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.lb .x{top:14px;right:14px}
+.lb .pv{left:14px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:14px;top:50%;transform:translateY(-50%)}
+.lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#f3e6cc;font:700 22px/1 Caveat,cursive}
+@media(max-width:600px){.lb{padding:60px 10px}.lb .pv,.lb .nx{top:auto;bottom:8px;transform:none}}
+
+footer{background:var(--green);color:#f3e6cc;padding:22px 0;text-align:center;font-size:14px}
+footer a{color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 50%,transparent) var(--cut,190px),var(--bg) calc(var(--cut,190px) + 28px));box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:14px;min-height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo img{width:115px;height:115px;margin:6px 0 -45px;filter:drop-shadow(0 4px 8px #0003)}
+.logo b{display:block;font:700 34px/1 Caveat,cursive;color:var(--brown)}
+.logo small{display:block;font:700 19px/1 Caveat,cursive;color:var(--green)}
+.menu{display:flex;gap:2px;margin-left:auto;align-items:center}
+.menu a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.menu a:hover{background:var(--line)}
+.menu a.on{background:var(--green);color:#fff}
+.soc{display:flex;gap:6px}
+.soc a{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.soc svg{width:17px;height:17px}
+.lang{display:flex;border:2px solid var(--green);border-radius:999px;overflow:hidden;flex:none}
+.lang button{min-width:40px;min-height:36px;border:0;background:none;color:var(--green);font:inherit;font-weight:800;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--green);color:#fff}
+.burger{display:none;width:48px;height:48px;border:0;border-radius:14px;background:var(--green);color:#fff;cursor:pointer;margin-left:auto;align-items:center;justify-content:center;flex:none}
+.burger svg{width:26px;height:26px}
+.burger .x,.burger[aria-expanded=true] .bars{display:none}.burger[aria-expanded=true] .x{display:block}
+.drawer{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);box-shadow:0 24px 40px #0003;padding:8px 20px 20px}
+.drawer.on{display:block}
+.dd{position:relative}
+.ddt{cursor:pointer;display:inline-flex!important;align-items:center;gap:4px}
+.ddt svg{width:14px;height:14px;transition:transform .2s}
+.dd:hover .ddt svg,.dd:focus-within .ddt svg{transform:rotate(180deg)}
+.ddm{position:absolute;top:100%;left:0;min-width:200px;padding:8px;margin-top:6px;background:var(--card);border-radius:14px;box-shadow:0 14px 30px #4e322633;display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.18s}
+.ddm::before{content:'';position:absolute;left:0;right:0;top:-10px;height:10px}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:none}
+.ddm a{padding:8px 12px!important;border-radius:10px!important;white-space:nowrap}
+.dd2{position:relative}
+.dd2>a{display:flex!important;align-items:center;justify-content:space-between;gap:14px}
+.dd2>a::after{content:'›';font-size:18px;line-height:1;color:var(--soft)}
+.ddm2{position:absolute;left:100%;top:-8px;margin-left:6px;min-width:190px;padding:8px;background:var(--card);border-radius:14px;box-shadow:0 14px 30px #4e322633;display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;transform:translateX(-4px);transition:.18s}
+.ddm2::before{content:'';position:absolute;top:0;bottom:0;left:-10px;width:10px}
+.dd2:hover>.ddm2,.dd2:focus-within>.ddm2{opacity:1;visibility:visible;transform:none}
+.dsub .dsub2 a{padding:7px 4px 7px 42px!important;font-size:15px!important}
+.dsub .dsub2 a::before{content:"– ";color:var(--line)}
+.dsub a{padding:9px 4px 9px 22px!important;font-size:16px!important;font-weight:600!important;color:var(--soft)}
+.drawer a{display:block;padding:13px 4px;font-size:19px;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.drawer .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;font-weight:700}
+@media(max-width:1180px){.menu,.nav>.soc,.nav>.lang{display:none}.burger{display:inline-flex}}
+header{background:var(--bg)}
+.drawer a.on{color:var(--green)}
+</style>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="index.html" aria-label="КСК Фавор">
+   <img src="logo.svg" alt="" width="64" height="64">
+   <span><b>КСК <span id="fav">Фавор</span></b><small data-i="sub">Рівненського ПДМ</small></span>
+  </a>
+  <nav class="menu">
+   <a href="index.html" data-i="m0">Головна</a><a href="about.html" data-i="m1">Про нас</a><div class="dd"><a class="ddt" tabindex="0" role="button" aria-haspopup="true"><span data-i="m4">Послуги</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a><div class="ddm"><a href="riding.html" data-i="sv1">Верхова їзда</a><a href="hippotherapy.html" data-i="sv3">Іпотерапія</a><a href="photoshoot.html" data-i="sv4">Фотосесія з конем</a><a href="competitions.html" data-i="sv5">Кінні змагання</a><a href="volunteer.html" data-i="sv6">Волонтерські проєкти</a></div></div><a href="gallery.html" class="on" aria-current="page" data-i="mg">Галерея</a><a href="contacts.html" data-i="m5">Контакти</a>
+  </nav>
+  <div class="soc">
+   <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2c-.3 0-1.3-.2-2.5-.2C12 2 10.5 3.5 10.5 6.2V8H8v3.2h2.5V22H14V11.2h2.7l.4-3.2z"/></svg></a>
+   <a href="https://www.instagram.com/ksk_favor" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ua" aria-pressed="true">UA</button><button data-l="en" aria-pressed="false">EN</button></div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ </div>
+ <nav class="drawer" id="drawer">
+  <a href="about.html" data-i="d1">Про нас</a><a data-i="d4" style="cursor:default">Послуги</a><div class="dsub"><a href="riding.html" data-i="sv1">Верхова їзда</a><a href="hippotherapy.html" data-i="sv3">Іпотерапія</a><a href="photoshoot.html" data-i="sv4">Фотосесія з конем</a><a href="competitions.html" data-i="sv5">Кінні змагання</a><a href="volunteer.html" data-i="sv6">Волонтерські проєкти</a></div><a href="gallery.html" class="on" aria-current="page" data-i="dg">Галерея</a><a href="contacts.html" data-i="d5">Контакти</a>
+  <div class="row"><span data-i="d6">Мова</span><div class="lang" role="group" aria-label="Language"><button data-l="ua" aria-pressed="true">UA</button><button data-l="en" aria-pressed="false">EN</button></div></div>
+ </nav>
+</header>
+
+<main class="wrap">
+ <div class="top">
+  <h1 data-i="t">Галерея</h1>
+  <div class="sub" data-i="s">Як проходять наші заняття</div>
+  <p data-i="p">Фото з наших занять, фотосесій і подій. Оберіть послугу та натисніть на фото, щоб переглянути його у великому розмірі.</p>
+ </div>
+ <div class="tabs" id="tabs" role="group" aria-label="Категорії"></div>
+ <div class="grid" id="grid"></div>
+ <p class="empty" id="empty" hidden data-i="e">У цій категорії поки немає фото.</p>
+ <p class="note" id="note" data-i="n">Зараз показано тимчасові фото — справжні з'являться тут, щойно їх буде додано до папок <b>photos/poslugy</b>.</p>
+</main>
+
+<footer><div class="wrap">© КСК «Фавор» · <a href="index.html" data-i="home">Головна сторінка</a></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+ <img id="lbimg" alt="">
+ <button class="x" id="lbx" aria-label="Close">✕</button>
+ <button class="pv" id="lbp" aria-label="Previous">‹</button>
+ <button class="nx" id="lbn" aria-label="Next">›</button>
+ <div class="cnt" id="lbc"></div>
+</div>
+
+<script>
+/* ===== НАЛАШТУВАННЯ: фото беруться з папок photos/poslugy/<категорія> у репозиторії ===== */
+const CONFIG = { githubUser:'hats2-art', githubRepo:'KSK-Favor', branch:'main', base:'photos/poslugy' };
+const CATS = [
+ {id:'riding', ua:'Верхова їзда', en:'Riding', stock:[], subs:[
+   {id:'kids',        ua:'Для дітей',       en:'For children',          dir:'photos/poslugy/riding/kids',        stock:['card-kids.jpg']},
+   {id:'adults',      ua:'Для дорослих',    en:'For adults',            dir:'photos/poslugy/riding/adults',      stock:['gallery-woman-horse.jpg']},
+   {id:'beginners',   ua:'Для новачків',    en:'For beginners',         dir:'photos/poslugy/riding/beginners',   stock:['about-child-helmet.jpg']},
+   {id:'experienced', ua:'Для досвідчених', en:'For experienced riders',dir:'photos/poslugy/riding/experienced', stock:['hero-rider.jpg','values-sunset.jpg']}]},
+ {id:'hippotherapy', ua:'Іпотерапія',          en:'Hippotherapy',    stock:['values-hand.jpg']},
+ {id:'photoshoot', ua:'Фотосесії', en:'Photo shoots', stock:[], subs:[
+   {id:'individual', ua:'Індивідуальні', en:'Individual', dir:'photos/fotosesii/individual', stock:['card-individual.jpg','gallery-woman-horse.jpg']},
+   {id:'kids',       ua:'Дитячі',        en:'Kids',       dir:'photos/fotosesii/kids',       stock:['card-kids.jpg']},
+   {id:'family',     ua:'Сімейні',       en:'Family',     dir:'photos/fotosesii/family',     stock:['card-family.jpg']},
+   {id:'couples',    ua:'Для закоханих', en:'Couples',    dir:'photos/fotosesii/couples',    stock:['card-couples.jpg']}]},
+ {id:'competitions', ua:'Кінні змагання',     en:'Riding competitions',stock:['card-kids.jpg']},
+ {id:'volunteer',    ua:'Волонтерські проєкти',en:'Volunteer projects',stock:['card-family.jpg']}
+];
+const EN = {mg:'Gallery',dg:'Gallery',sub:'Rivne Youth Palace',m0:'Home',m1:'About',m2:'Values',m3:'Photo shoots',m4:'Services',m5:'Contacts',d1:'About us',d2:'Our values',d3:'Photo shoots',d4:'Services',sv1:'Horse riding',sv2:'Lessons with an instructor',sv3:'Hippotherapy',sv4:'Photo shoot with a horse',sv5:'Riding competitions',sv6:'Volunteer projects',d5:'Contacts',d6:'Language',fc1:'Individual',fc2:'Kids',fc3:'Family',fc4:'Couples',t:'Gallery',s:'What our lessons look like',p:'Photos from our lessons, photo shoots and events. Pick a service and click a photo to view it full size.',
+ e:'No photos in this category yet.',n:'Temporary photos are shown for now — real ones will appear here once they are added to the <b>photos/poslugy</b> folders.',home:'Home page',all:'All'};
+const IMG = /\.(jpe?g|png|webp|gif)$/i;
+const $ = id => document.getElementById(id);
+const nodes = [...document.querySelectorAll('[data-i]')];
+const UA = Object.fromEntries(nodes.map(n => [n.dataset.i, n.innerHTML]));
+let lang = 'ua', cat = 'all', photos = [], view = [], cur = 0;
+
+function setLang(l){
+ lang = l; document.documentElement.lang = l==='en' ? 'en' : 'uk';
+ nodes.forEach(n => n.innerHTML = l==='en' ? (EN[n.dataset.i] ?? UA[n.dataset.i]) : UA[n.dataset.i]);
+ document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l===l));
+ try{ localStorage.setItem('favor-lang', l); }catch(e){}
+ renderTabs(); renderGrid();
+}
+function catName(id){ if(id==='all') return lang==='en' ? EN.all : 'Усі'; const c = CATS.find(c=>c.id===id); return c ? c[lang] : ''; }
+function renderTabs(){
+ $('tabs').innerHTML = ['all', ...CATS.map(c=>c.id)].map(id => `<button data-c="${id}" aria-pressed="${id===cat}">${catName(id)}</button>`).join('');
+ $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { cat = b.dataset.c; history.replaceState(null,'', cat==='all' ? location.pathname : '#'+cat); renderTabs(); renderGrid(); });
+}
+function tile(p,i){ return `<button class="gi" data-n="${i}" aria-label="${catName(p.cat)}"><img src="${p.url}" alt="${catName(p.cat)} — КСК Фавор" loading="lazy" onerror="this.parentNode.remove()"><span>${subName(p) || catName(p.cat)}</span></button>`; }
+function subName(p){ const c = CATS.find(c=>c.id===p.cat); const s = c && c.subs && c.subs.find(s=>s.id===p.sub); return s ? s[lang] : ''; }
+function renderGrid(){
+ const c = CATS.find(c=>c.id===cat);
+ view = photos.filter(p => cat==='all' || p.cat===cat);
+ if(c && c.subs){
+  const groups = [...c.subs.map(s => ({t:s[lang], id:s.id, items:view.filter(p=>p.sub===s.id)})), {t:lang==='en'?'Other':'Інше', id:'other', items:view.filter(p=>!p.sub)}].filter(g=>g.items.length);
+  view = groups.flatMap(g=>g.items);
+  let n = 0;
+  $('grid').innerHTML = groups.map(g => `<div class="grp" id="g-${g.id}"><h3>${g.t}</h3><div class="ggrid">${g.items.map(p=>tile(p,n++)).join('')}</div></div>`).join('');
+  $('grid').classList.add('grouped');
+ } else {
+  $('grid').innerHTML = view.map((p,i) => tile(p,i)).join('');
+  $('grid').classList.remove('grouped');
+ }
+ $('grid').querySelectorAll('.gi').forEach(b => b.onclick = () => openLb(+b.dataset.n));
+ $('empty').hidden = view.length > 0;
+}
+
+/* ===== Перегляд ===== */
+const lb = $('lb');
+function show(){ const p = view[cur]; $('lbimg').src = p.url; $('lbimg').alt = catName(p.cat); $('lbc').textContent = `${cur+1} / ${view.length}`; }
+function openLb(i){ cur = i; show(); lb.classList.add('on'); $('lbx').focus(); }
+function closeLb(){ lb.classList.remove('on'); }
+function step(d){ cur = (cur + d + view.length) % view.length; show(); }
+$('lbx').onclick = closeLb; $('lbp').onclick = () => step(-1); $('lbn').onclick = () => step(1);
+lb.onclick = e => { if(e.target===lb) closeLb(); };
+document.addEventListener('keydown', e => {
+ if(!lb.classList.contains('on')) return;
+ if(e.key==='Escape') closeLb(); if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1);
+});
+let sx = null;
+lb.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e => { if(sx===null) return; const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); sx = null; });
+
+/* ===== Завантаження фото ===== */
+async function listDir(path, cat){
+ const r = await fetch(`https://api.github.com/repos/${CONFIG.githubUser}/${CONFIG.githubRepo}/contents/${path}?ref=${CONFIG.branch}`);
+ if(!r.ok) return [];
+ const list = await r.json();
+ return list.filter(f => f.type==='file' && IMG.test(f.name)).sort((a,b)=>b.name.localeCompare(a.name))
+  .map(f => ({cat, url:`${path}/${encodeURIComponent(f.name)}`}));
+}
+async function loadCat(c){
+ const own = await listDir(`${CONFIG.base}/${c.id}`, c.id);
+ if(!c.subs) return own;
+ const parts = await Promise.all(c.subs.map(s => listDir(s.dir, c.id).then(a => a.map(p => ({...p, sub:s.id})))));
+ return [...parts.flat(), ...own];
+}
+async function load(){
+ let own = [];
+ try{ own = (await Promise.all(CATS.map(loadCat))).flat(); }catch(e){}
+ if(own.length){ photos = own; $('note').hidden = true; }
+ else photos = CATS.flatMap(c => [...(c.subs||[]).flatMap(s => s.stock.map(n => ({cat:c.id, sub:s.id, url:`img/${n}`}))), ...c.stock.map(n => ({cat:c.id, url:`img/${n}`}))]);
+ renderGrid();
+}
+
+/* ===== Шапка: меню, бургер, категорії ===== */
+const burger = $('burger'), drawer = $('drawer');
+const menu = open => { drawer.classList.toggle('on', open); burger.setAttribute('aria-expanded', open); };
+burger.onclick = () => menu(!drawer.classList.contains('on'));
+drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
+document.addEventListener('keydown', e => { if(e.key==='Escape') menu(false); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); cat = CATS.some(c=>c.id===h) ? h : 'all'; renderTabs(); renderGrid(); document.activeElement && document.activeElement.blur(); scrollTo({top:0,behavior:'smooth'}); });
+
+const h = location.hash.slice(1); if(CATS.some(c=>c.id===h)) cat = h;
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => setLang(b.dataset.l));
+let saved = null; try{ saved = localStorage.getItem('favor-lang'); }catch(e){}
+setLang(saved==='en' ? 'en' : 'ua');
+load();
+</script>
+</body>
+</html>
